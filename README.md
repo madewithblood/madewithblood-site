@@ -33,11 +33,13 @@ The generator writes the whole site into `dist/` and prints a summary to stderr.
 
 Production: Cloudflare Pages project `madewithblood` → `https://madewithblood.pages.dev` → `https://madewithblood.dev`.
 
-Push to `main` runs the GitHub Actions deploy workflow, or deploy manually:
+GitHub Actions runs `blood check`, `blood test`, builds the generator, renders `dist/`, and uploads it as an artifact. Deploy the generated `dist/` to Cloudflare Pages manually:
 
 ```sh
-npx wrangler pages deploy dist --project-name madewithblood --branch main
+npx wrangler pages deploy dist --project-name madewithblood --branch main --commit-dirty=true
 ```
+
+Production project: `madewithblood` → `https://madewithblood.pages.dev` → `https://madewithblood.dev` (Cloudflare DNS).
 
 ## Data and attribution
 

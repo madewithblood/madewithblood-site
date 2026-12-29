@@ -186,7 +186,7 @@ fn site_footer() -> str {
     out.push_str("<a href='https://www.facebook.com/madewithblood' target='_blank' rel='noopener'>Facebook ↗</a>")
     out.push_str("<a href='https://www.reddit.com/user/madewithblood/' target='_blank' rel='noopener'>Reddit ↗</a>")
     out.push_str("<a href='https://mastodon.social/@madewithblood' target='_blank' rel='noopener'>Mastodon ↗</a>")
-    out.push_str("<a href='https://bsky.app/profile/madewithblood.bsky.social' target='_blank' rel='noopener'>Bluesky ↗</a>")
+    out.push_str("<a href='https://bsky.app/profile/madewithblood.dev' target='_blank' rel='noopener'>Bluesky ↗</a>")
     out.push_str("</div>")
     out.push_str("<div class='footer-bottom'><span>© 2026 Made with Blood · MIT site code</span><span>Build data: Built with Blood community snapshot (2026-12-29); metrics self-reported on X</span></div>")
     out.push_str("</div></footer>")

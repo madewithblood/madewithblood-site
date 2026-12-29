@@ -1,6 +1,6 @@
-name: Submit or correct a Blood project
-description: Add a project to the Made with Blood directory, or request a correction/removal.
-title: "[Project] "
+name: Submit or correct a Blood build
+description: Add a project built in Blood, or request a correction/removal.
+title: "[Build] "
 labels: ["submission"]
 body:
   - type: input
@@ -10,9 +10,9 @@ body:
     validations:
       required: true
   - type: input
-    id: repo
+    id: link
     attributes:
-      label: Repository URL
+      label: Source or demo URL
       placeholder: https://github.com/owner/project
     validations:
       required: true
@@ -22,18 +22,29 @@ body:
       label: One-line description
     validations:
       required: true
-  - type: input
-    id: replaces
-    attributes:
-      label: Tool it replaces (optional)
-      placeholder: e.g. Firecrawl, Redis, Ratatui
   - type: dropdown
-    id: intent
+    id: build_type
     attributes:
-      label: What is this?
+      label: Build type
       options:
-        - Add a new project
-        - Correct an existing listing
-        - Remove my project
+        - From scratch in Blood
+        - Complete rewrite in Blood (with benchmark)
+        - Correction to an existing listing
+        - Remove my listing
     validations:
       required: true
+  - type: input
+    id: benchmark
+    attributes:
+      label: Benchmark / headline metric (required for rewrites)
+      placeholder: e.g. 800 ms → 10 ms, 2× faster, 400 MB → 3 MB
+  - type: input
+    id: xpost
+    attributes:
+      label: X post URL (optional)
+      placeholder: https://x.com/...
+  - type: textarea
+    id: notes
+    attributes:
+      label: Caveats or notes
+      description: Partial port? Platform glue in another language? Self-reported numbers? Tell us here.

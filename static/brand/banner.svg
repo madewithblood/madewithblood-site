@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500">
+  <defs>
+    <radialGradient id="bglowR" cx="86%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e23b2e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#f3ede2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bglowL" cx="8%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#b6863e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f3ede2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bdrop" x1="20%" y1="5%" x2="82%" y2="95%">
+      <stop offset="0%" stop-color="#f56a55"/>
+      <stop offset="38%" stop-color="#d52323"/>
+      <stop offset="72%" stop-color="#b3141c"/>
+      <stop offset="100%" stop-color="#6f0a10"/>
+    </linearGradient>
+    <radialGradient id="bshine" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4e8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#fff4e8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bsh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#4a0a0e" flood-opacity="0.28"/>
+    </filter>
+    <pattern id="bdots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#1b1213" opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1500" height="500" fill="#f3ede2"/>
+  <rect width="1500" height="500" fill="url(#bglowR)"/>
+  <rect width="1500" height="500" fill="url(#bglowL)"/>
+  <rect x="0" y="0" width="1500" height="500" fill="url(#bdots)" opacity="0.45"/>
+  <line x1="0" y1="498" x2="1500" y2="498" stroke="#bca994" stroke-width="2"/>
+
+  <!-- right orbit art -->
+  <circle cx="1240" cy="250" r="196" fill="none" stroke="#1b1213" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="1240" cy="250" r="158" fill="none" stroke="#b3141c" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <circle cx="1240" cy="250" r="136" fill="#b3141c" opacity="0.05"/>
+  <ellipse cx="1240" cy="262" rx="86" ry="104" fill="#b3141c" opacity="0.2"/>
+  <g transform="translate(1240 246) scale(4.15) translate(-32 -34)">
+    <path d="M32 5C32 5 9.5 28.8 9.5 42.2C9.5 54.5 19.4 63.4 32 63.4s22.5-8.9 22.5-21.2C54.5 28.8 32 5 32 5Z" fill="url(#bdrop)"/>
+    <ellipse cx="24" cy="33" rx="5.4" ry="9.2" transform="rotate(28 24 33)" fill="url(#bshine)" opacity="0.75"/>
+  </g>
+  <circle cx="1343" cy="141" r="10" fill="#e23b2e"/>
+  <circle cx="1343" cy="141" r="22" fill="#e23b2e" opacity="0.14"/>
+  <circle cx="1131" cy="368" r="5.5" fill="#1b1213" opacity="0.55"/>
+
+  <!-- left copy (safe from X avatar overlay) -->
+  <line x1="96" y1="88" x2="130" y2="88" stroke="#b3141c" stroke-width="2.5"/>
+  <text x="144" y="95" font-family="IBM Plex Mono" font-size="18" letter-spacing="2.8" fill="#b3141c">INDEPENDENT COMMUNITY · BLOOD PROGRAMMING LANGUAGE</text>
+
+  <text x="92" y="256" font-family="Instrument Serif" font-size="138" fill="#1b1213" letter-spacing="-2.5">Made with <tspan font-style="italic" fill="#b3141c">Blood.</tspan></text>
+
+  <text x="100" y="323" font-family="IBM Plex Sans" font-size="29" fill="#413637">Apps, tools, and experiments written in Blood.</text>
+  <text x="101" y="368" font-family="IBM Plex Mono" font-size="19" letter-spacing="0.8" fill="#766967">CURATED BUILDS  ·  REAL BENCHMARKS  ·  LAUNCH KITS</text>
+
+  <text x="1240" y="471" text-anchor="middle" font-family="IBM Plex Mono" font-size="20" letter-spacing="2.2" fill="#b3141c">MADEWITHBLOOD.DEV</text>
+</svg>

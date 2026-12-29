@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 2048 1152">
+  <defs>
+    <radialGradient id="ytR" cx="68%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#e23b2e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f3ede2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ytL" cx="18%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#b6863e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f3ede2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ytdrop" x1="20%" y1="5%" x2="82%" y2="95%">
+      <stop offset="0%" stop-color="#f56a55"/><stop offset="38%" stop-color="#d52323"/><stop offset="72%" stop-color="#b3141c"/><stop offset="100%" stop-color="#6f0a10"/>
+    </linearGradient>
+    <radialGradient id="ytshine" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4e8" stop-opacity="0.82"/><stop offset="100%" stop-color="#fff4e8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ytdots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#1b1213" opacity="0.08"/></pattern>
+  </defs>
+  <rect width="2048" height="1152" fill="#f3ede2"/>
+  <rect width="2048" height="1152" fill="url(#ytR)"/>
+  <rect width="2048" height="1152" fill="url(#ytL)"/>
+  <rect width="2048" height="1152" fill="url(#ytdots)" opacity="0.45"/>
+  <!-- content inside YouTube 1235x338 safe area (x 406..1642, y 407..745) -->
+  <circle cx="610" cy="575" r="126" fill="none" stroke="#1b1213" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="610" cy="575" r="100" fill="none" stroke="#b3141c" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <circle cx="610" cy="575" r="86" fill="#b3141c" opacity="0.06"/>
+  <g transform="translate(610 574) scale(2.55) translate(-32 -34)">
+    <path d="M32 5C32 5 9.5 28.8 9.5 42.2C9.5 54.5 19.4 63.4 32 63.4s22.5-8.9 22.5-21.2C54.5 28.8 32 5 32 5Z" fill="url(#ytdrop)"/>
+    <ellipse cx="24" cy="33" rx="5.4" ry="9.2" transform="rotate(28 24 33)" fill="url(#ytshine)" opacity="0.75"/>
+  </g>
+  <circle cx="682" cy="514" r="7" fill="#e23b2e"/>
+  <line x1="786" y1="490" x2="814" y2="490" stroke="#b3141c" stroke-width="2"/>
+  <text x="826" y="496" font-family="IBM Plex Mono" font-size="14" letter-spacing="2.2" fill="#b3141c">INDEPENDENT COMMUNITY · BLOOD PROGRAMMING LANGUAGE</text>
+  <text x="780" y="584" font-family="Instrument Serif" font-size="102" fill="#1b1213" letter-spacing="-1.8">Made with <tspan font-style="italic" fill="#b3141c">Blood.</tspan></text>
+  <text x="786" y="630" font-family="IBM Plex Sans" font-size="24" fill="#413637">Apps, tools, and experiments written in Blood.</text>
+  <text x="786" y="690" font-family="IBM Plex Mono" font-size="17" letter-spacing="1.2" fill="#b3141c">MADEWITHBLOOD.DEV</text>
+</svg>

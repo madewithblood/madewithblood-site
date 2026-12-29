@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="oglowR" cx="88%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#e23b2e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#f3ede2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oglowL" cx="6%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#b6863e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#f3ede2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ogdrop" x1="20%" y1="5%" x2="82%" y2="95%">
+      <stop offset="0%" stop-color="#f56a55"/>
+      <stop offset="38%" stop-color="#d52323"/>
+      <stop offset="72%" stop-color="#b3141c"/>
+      <stop offset="100%" stop-color="#6f0a10"/>
+    </linearGradient>
+    <radialGradient id="ogshine" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4e8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#fff4e8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ogdots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#1b1213" opacity="0.09"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f3ede2"/>
+  <rect width="1200" height="630" fill="url(#oglowR)"/>
+  <rect width="1200" height="630" fill="url(#oglowL)"/>
+  <rect width="1200" height="630" fill="url(#ogdots)" opacity="0.45"/>
+  <line x1="0" y1="628" x2="1200" y2="628" stroke="#bca994" stroke-width="2"/>
+
+  <circle cx="1000" cy="305" r="178" fill="none" stroke="#1b1213" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="1000" cy="305" r="143" fill="none" stroke="#b3141c" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <circle cx="1000" cy="305" r="122" fill="#b3141c" opacity="0.05"/>
+  <g transform="translate(1000 302) scale(3.55) translate(-32 -34)">
+    <path d="M32 5C32 5 9.5 28.8 9.5 42.2C9.5 54.5 19.4 63.4 32 63.4s22.5-8.9 22.5-21.2C54.5 28.8 32 5 32 5Z" fill="url(#ogdrop)"/>
+    <ellipse cx="24" cy="33" rx="5.4" ry="9.2" transform="rotate(28 24 33)" fill="url(#ogshine)" opacity="0.75"/>
+  </g>
+  <circle cx="1087" cy="218" r="9" fill="#e23b2e"/>
+  <circle cx="1087" cy="218" r="20" fill="#e23b2e" opacity="0.14"/>
+  <circle cx="900" cy="406" r="5" fill="#1b1213" opacity="0.55"/>
+  <text x="1000" y="508" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" letter-spacing="2" fill="#b3141c">MADEWITHBLOOD.DEV</text>
+
+  <line x1="78" y1="96" x2="112" y2="96" stroke="#b3141c" stroke-width="2.5"/>
+  <text x="126" y="103" font-family="IBM Plex Mono" font-size="16" letter-spacing="2.5" fill="#b3141c">INDEPENDENT COMMUNITY · BLOOD PROGRAMMING LANGUAGE</text>
+  <text x="72" y="253" font-family="Instrument Serif" font-size="116" fill="#1b1213" letter-spacing="-2">Made with <tspan font-style="italic" fill="#b3141c">Blood.</tspan></text>
+  <text x="78" y="326" font-family="IBM Plex Sans" font-size="27" fill="#413637">Apps, tools, and experiments written in Blood.</text>
+  <text x="79" y="372" font-family="IBM Plex Mono" font-size="17" letter-spacing="0.8" fill="#766967">CURATED BUILDS  ·  REAL BENCHMARKS  ·  LAUNCH KITS</text>
+  <text x="78" y="535" font-family="IBM Plex Mono" font-size="28" font-weight="500" letter-spacing="1" fill="#1b1213">madewithblood.dev</text>
+  <line x1="78" y1="565" x2="700" y2="565" stroke="#bca994" stroke-width="1.5"/>
+</svg>

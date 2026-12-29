@@ -205,7 +205,9 @@ fn page_shell(title: str, desc: str, canonical: str, active: str, body: str) -> 
     out.push_str("<meta property='og:description' content='${esc(desc)}'>")
     out.push_str("<meta property='og:url' content='${SITE_URL}${canonical}'>")
     out.push_str("<meta property='og:type' content='website'>")
-    out.push_str("<meta name='twitter:card' content='summary'>")
+    out.push_str("<meta property='og:image' content='${SITE_URL}/brand/og-1200x630.png'>")
+    out.push_str("<meta name='twitter:card' content='summary_large_image'>")
+    out.push_str("<meta name='twitter:image' content='${SITE_URL}/brand/og-1200x630.png'>")
     out.push_str("<link rel='icon' href='/favicon.svg' type='image/svg+xml'>")
     out.push_str("<link rel='stylesheet' href='/styles.css'>")
     out.push_str("</head><body><a class='skip' href='#main'>Skip to content</a>")
@@ -564,6 +566,20 @@ fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Std
     std.sys.Fs.write("${out_dir}/styles.css", std.bytes.of_str(std.sys.Fs.read_text("static/styles.css")?))?
     std.sys.Fs.write("${out_dir}/logo.svg", std.bytes.of_str(std.sys.Fs.read_text("static/logo.svg")?))?
     std.sys.Fs.write("${out_dir}/favicon.svg", std.bytes.of_str(std.sys.Fs.read_text("static/favicon.svg")?))?
+    std.sys.Fs.make_dir_all("${out_dir}/brand")?
+    std.sys.Fs.write("${out_dir}/brand/avatar-1024.png", std.sys.Fs.read("static/brand/avatar-1024.png")?)?
+    std.sys.Fs.write("${out_dir}/brand/avatar-512.png", std.sys.Fs.read("static/brand/avatar-512.png")?)?
+    std.sys.Fs.write("${out_dir}/brand/banner-1500x500.png", std.sys.Fs.read("static/brand/banner-1500x500.png")?)?
+    std.sys.Fs.write("${out_dir}/brand/avatar.svg", std.bytes.of_str(std.sys.Fs.read_text("static/brand/avatar.svg")?))?
+    std.sys.Fs.write("${out_dir}/brand/banner.svg", std.bytes.of_str(std.sys.Fs.read_text("static/brand/banner.svg")?))?
+    std.sys.Fs.write("${out_dir}/brand/logo.svg", std.bytes.of_str(std.sys.Fs.read_text("static/brand/logo.svg")?))?
+    std.sys.Fs.write("${out_dir}/brand/banner-linkedin-1584x396.png", std.sys.Fs.read("static/brand/banner-linkedin-1584x396.png")?)?
+    std.sys.Fs.write("${out_dir}/brand/banner-youtube-2048x1152.png", std.sys.Fs.read("static/brand/banner-youtube-2048x1152.png")?)?
+    std.sys.Fs.write("${out_dir}/brand/og-1200x630.png", std.sys.Fs.read("static/brand/og-1200x630.png")?)?
+    std.sys.Fs.write("${out_dir}/brand/og.svg", std.bytes.of_str(std.sys.Fs.read_text("static/brand/og.svg")?))?
+    std.sys.Fs.write("${out_dir}/brand/banner-linkedin-1584x396.svg", std.bytes.of_str(std.sys.Fs.read_text("static/brand/banner-linkedin-1584x396.svg")?))?
+    std.sys.Fs.write("${out_dir}/brand/banner-youtube-2048x1152.svg", std.bytes.of_str(std.sys.Fs.read_text("static/brand/banner-youtube-2048x1152.svg")?))?
+    std.sys.Fs.write("${out_dir}/brand/README.md", std.bytes.of_str(std.sys.Fs.read_text("static/brand/README.md")?))?
     std.sys.Fs.write("${out_dir}/robots.txt", std.bytes.of_str("User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n"))?
 
     write_page(out_dir, "index.html", "Made with Blood — real projects written in Blood", SITE_DESC, "/", "home", render_home(data, posts))?

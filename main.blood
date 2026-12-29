@@ -566,8 +566,7 @@ fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Std
     std.sys.Fs.write("${out_dir}/styles.css", std.bytes.of_str(std.sys.Fs.read_text("static/styles.css")?))?
     std.sys.Fs.write("${out_dir}/logo.svg", std.bytes.of_str(std.sys.Fs.read_text("static/logo.svg")?))?
     std.sys.Fs.write("${out_dir}/favicon.svg", std.bytes.of_str(std.sys.Fs.read_text("static/favicon.svg")?))?
-    std.sys.Fs.make_dir_all("${out_dir}/.well-known")?
-    std.sys.Fs.write("${out_dir}/.well-known/atproto-did", std.bytes.of_str("did:plc:2iyveqxbtnglg7dho2ymshx5\n"))?
+    std.sys.Fs.write("${out_dir}/atproto-did.txt", std.bytes.of_str("did:plc:2iyveqxbtnglg7dho2ymshx5\n"))?
     std.sys.Fs.make_dir_all("${out_dir}/brand")?
     std.sys.Fs.write("${out_dir}/brand/avatar-1024.png", std.sys.Fs.read("static/brand/avatar-1024.png")?)?
     std.sys.Fs.write("${out_dir}/brand/avatar-512.png", std.sys.Fs.read("static/brand/avatar-512.png")?)?
@@ -617,6 +616,7 @@ fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Std
     std.sys.Fs.write("${out_dir}/sitemap.xml", std.bytes.of_str(render_sitemap(data, posts)))?
     std.sys.Fs.write("${out_dir}/rss.xml", std.bytes.of_str(render_rss(posts)))?
     std.sys.Fs.write("${out_dir}/_headers", std.bytes.of_str("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n\n/.well-known/atproto-did\n  Content-Type: text/plain; charset=utf-8\n"))?
+    std.sys.Fs.write("${out_dir}/_redirects", std.bytes.of_str("/.well-known/atproto-did /atproto-did.txt 200\n"))?
 
     std.sys.Stdio.eprintln("madewithblood-site: generated ${data.projects.len()} build pages, 5 category pages, ${posts.posts.len()} posts")
     0

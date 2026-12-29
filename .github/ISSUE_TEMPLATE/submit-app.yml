@@ -1,0 +1,39 @@
+name: Submit or correct a Blood project
+description: Add a project to the Made with Blood directory, or request a correction/removal.
+title: "[Project] "
+labels: ["submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: One-line description
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: Tool it replaces (optional)
+      placeholder: e.g. Firecrawl, Redis, Ratatui
+  - type: dropdown
+    id: intent
+    attributes:
+      label: What is this?
+      options:
+        - Add a new project
+        - Correct an existing listing
+        - Remove my project
+    validations:
+      required: true

@@ -1,0 +1,32 @@
+name: Launch kit inquiry
+description: Ask about a $49 Starter or $99 Featured launch kit for your Blood app.
+title: "[Launch kit] "
+labels: ["launch-kit"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project name + repository
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which kit?
+      options:
+        - Starter ($49)
+        - Featured ($99)
+        - Not sure yet
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What does your project do?
+      description: A few lines about the app, who it is for, and any existing demo/screenshots.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Best contact / social handle

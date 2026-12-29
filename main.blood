@@ -1,0 +1,666 @@
+namespace madewithblood_site
+
+const SITE_NAME: str = "Made with Blood"
+const SITE_URL: str = "https://madewithblood.dev"
+const SITE_DESC: str = "Apps, tools, and experiments written in Blood. Browse the directory, find a project by the tool it replaces, and submit your own build."
+const PAGE_SIZE: u64 = 48
+const GITHUB_ORG: str = "https://github.com/madewithblood"
+const SITE_REPO: str = "https://github.com/madewithblood/madewithblood-site"
+const PACK_REPO: str = "https://github.com/madewithblood/bloodpack"
+
+@derive(std.Json)
+struct Tool {
+    name: str
+    slug: str
+    is: str
+}
+
+@derive(std.Json)
+struct Project {
+    repo: str
+    name: str
+    words: Option<str>
+    wordsFrom: Option<str>
+    tool: Option<str>
+    stars: u64
+    licence: Option<str>
+    blood: Option<str>
+    access: Option<Vec<str>>
+    libraries: Option<Vec<str>>
+    c: bool
+    file: str
+    started: str
+    changed: str
+    listed: str
+}
+
+@derive(std.Json)
+struct BloodData {
+    read: str
+    newestBlood: str
+    tools: Vec<Tool>
+    projects: Vec<Project>
+}
+
+@derive(std.Json)
+struct Post {
+    slug: str
+    title: str
+    date: str
+    tag: str
+    excerpt: str
+    paragraphs: Vec<str>
+}
+
+@derive(std.Json)
+struct PostsFile {
+    posts: Vec<Post>
+}
+
+// ─── strings and helpers ───────────────────────────────────────────────
+
+fn esc(s: str) -> str {
+    let b = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(b.len() + 16)
+    for i in 0..b.len() {
+        let c = b[i]
+        if c == 38 { out.push_str("&amp;") }
+        else if c == 60 { out.push_str("&lt;") }
+        else if c == 62 { out.push_str("&gt;") }
+        else if c == 34 { out.push_str("&quot;") }
+        else if c == 39 { out.push_str("&#39;") }
+        else { out.push_byte(c) }
+    }
+    out.to_str() ?? ""
+}
+
+fn opt_text(value: Option<str>) -> str {
+    match value {
+        .Some(v) => v.clone(),
+        .None => "".clone(),
+    }
+}
+
+fn opt_text_or(value: Option<str>, fallback: str) -> str {
+    match value {
+        .Some(v) => v.clone(),
+        .None => fallback.clone(),
+    }
+}
+
+fn tool_for_project(p: Project) -> str {
+    opt_text(p.tool.clone())
+}
+
+fn license_for_project(p: Project) -> str {
+    opt_text(p.licence.clone())
+}
+
+fn blood_for_project(p: Project) -> str {
+    opt_text(p.blood.clone())
+}
+
+fn description_for_project(p: Project) -> str {
+    let words = opt_text(p.words.clone())
+    if words.trim().len() > 0 { words } else { "A project written in Blood.".clone() }
+}
+
+fn is_zero(n: u64) -> bool { n == 0 }
+
+fn attr_if(active: str, key: str) -> str {
+    if active == key { " aria-current='page'".clone() } else { "".clone() }
+}
+
+fn stars_label(n: u64) -> str {
+    if n == 0 { "new".clone() } else { "${n} stars".clone() }
+}
+
+fn tool_chip(p: Project) -> str {
+    let t = tool_for_project(p)
+    if t.trim().len() == 0 {
+        "<span class='pill'>Blood project</span>".clone()
+    } else {
+        "<span class='pill pill-red'>replaces ${esc(t)}</span>".clone()
+    }
+}
+
+// ─── layout ────────────────────────────────────────────────────────────
+
+fn site_header(active: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(2048)
+    out.push_str("<header class='site-header'><div class='wrap header-inner'>")
+    out.push_str("<a class='brand' href='/'><img class='brand-mark' src='/logo.svg' alt='' width='30' height='30'><span class='brand-text'>made with <em>blood</em></span></a>")
+    out.push_str("<nav class='nav' aria-label='Primary'>")
+    out.push_str("<a href='/apps/'${attr_if(active, "apps")}>Apps</a>")
+    out.push_str("<a href='/tools/'${attr_if(active, "tools")}>Tools</a>")
+    out.push_str("<a href='/blog/'${attr_if(active, "blog")}>Blog</a>")
+    out.push_str("<a href='/launch-kit/'${attr_if(active, "launch")}>Launch kit</a>")
+    out.push_str("<a class='nav-cta' href='/submit/'${attr_if(active, "submit")}>Submit a build</a>")
+    out.push_str("</nav></div></header>")
+    out.to_str() ?? ""
+}
+
+fn site_footer() -> str {
+    let out = std.bytes.Bytes.with_capacity(3072)
+    out.push_str("<footer class='site-footer'><div class='wrap'>")
+    out.push_str("<div class='footer-grid'>")
+    out.push_str("<div><div class='footer-brand'>made with <em>blood</em></div>")
+    out.push_str("<p>An independent home for apps, tools, and experiments written in Blood. Find something useful, inspect the source, and ship your own.</p>")
+    out.push_str("<p class='muted' style='color:#9f918b'>Not affiliated with or endorsed by anomalyco or the Blood project.</p></div>")
+    out.push_str("<div><h3>Explore</h3><ul>")
+    out.push_str("<li><a href='/apps/'>All apps</a></li><li><a href='/tools/'>Browse by tool</a></li><li><a href='/blog/'>Blog</a></li><li><a href='/submit/'>Submit a build</a></li></ul></div>")
+    out.push_str("<div><h3>Made with Blood</h3><ul>")
+    out.push_str("<li><a href='/apps/madewithblood/bloodpack/'>BloodPack</a></li>")
+    out.push_str("<li><a href='/launch-kit/'>Launch kit</a></li>")
+    out.push_str("<li><a href='${GITHUB_ORG}'>GitHub org</a></li>")
+    out.push_str("<li><a href='${SITE_REPO}'>Site source</a></li></ul></div>")
+    out.push_str("</div><div class='footer-bottom'><span>© 2026 Made with Blood · MIT site code</span><span>Project metadata: Blood projects dataset (CC BY 4.0), snapshot 2026-12-28</span></div>")
+    out.push_str("</div></footer>")
+    out.to_str() ?? ""
+}
+
+fn page_shell(title: str, desc: str, canonical: str, active: str, body: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(body.len() + 7000)
+    out.push_str("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>")
+    out.push_str("<title>${esc(title)}</title>")
+    out.push_str("<meta name='description' content='${esc(desc)}'>")
+    out.push_str("<meta name='theme-color' content='#f3ede2'>")
+    out.push_str("<link rel='canonical' href='${SITE_URL}${canonical}'>")
+    out.push_str("<meta property='og:site_name' content='${esc(SITE_NAME)}'>")
+    out.push_str("<meta property='og:title' content='${esc(title)}'>")
+    out.push_str("<meta property='og:description' content='${esc(desc)}'>")
+    out.push_str("<meta property='og:url' content='${SITE_URL}${canonical}'>")
+    out.push_str("<meta property='og:type' content='website'>")
+    out.push_str("<meta name='twitter:card' content='summary'>")
+    out.push_str("<link rel='icon' href='/favicon.svg' type='image/svg+xml'>")
+    out.push_str("<link rel='stylesheet' href='/styles.css'>")
+    out.push_str("</head><body><a class='skip' href='#main'>Skip to content</a>")
+    out.push_str(site_header(active))
+    out.push_str("<main id='main'>")
+    out.push_str(body)
+    out.push_str("</main>")
+    out.push_str(site_footer())
+    out.push_str("</body></html>")
+    out.to_str() ?? ""
+}
+
+fn write_page(out_dir: str, rel_path: str, title: str, desc: str, canonical: str, active: str, body: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let html = page_shell(title, desc, canonical, active, body)
+    std.sys.Fs.write("${out_dir}/${rel_path}", std.bytes.of_str(html))?
+}
+
+// ─── cards ─────────────────────────────────────────────────────────────
+
+fn project_card(p: Project, idx: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(2048)
+    out.push_str("<article class='app-card'>")
+    out.push_str("<div class='app-card-top'><span class='app-index'>No. ${idx + 1}</span><span class='stars'>★ ${stars_label(p.stars)}</span></div>")
+    out.push_str("<h3 class='app-name'><a href='/apps/${p.repo}/'>${esc(p.name)}</a></h3>")
+    out.push_str("<div class='app-repo'>${esc(p.repo)}</div>")
+    out.push_str("<p class='app-desc'>${esc(description_for_project(p))}</p>")
+    out.push_str("<div class='app-meta'>${tool_chip(p)}")
+    let bv = blood_for_project(p)
+    if bv.trim().len() > 0 { out.push_str("<span class='pill'>Blood ${esc(bv)}</span>") }
+    out.push_str("</div></article>")
+    out.to_str() ?? ""
+}
+
+fn project_row(p: Project, rank: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(2048)
+    out.push_str("<a class='project-row' href='/apps/${p.repo}/'>")
+    out.push_str("<span class='project-rank'>${rank + 1}</span>")
+    out.push_str("<div class='project-main'><div class='project-name'>${esc(p.name)}</div><div class='project-repo'>${esc(p.repo)}</div></div>")
+    out.push_str("<p class='project-desc'>${esc(description_for_project(p))}</p>")
+    out.push_str("<div class='project-meta'><span class='project-stars'>★ ${p.stars}</span>${tool_chip(p)}</div>")
+    out.push_str("</a>")
+    out.to_str() ?? ""
+}
+
+// ─── home ──────────────────────────────────────────────────────────────
+
+fn render_home(data: BloodData, posts: PostsFile) -> str {
+    let out = std.bytes.Bytes.with_capacity(30000)
+    out.push_str("<section class='hero'><div class='wrap'><div class='hero-grid'>")
+    out.push_str("<div><span class='eyebrow'>Independent community · Blood programming language</span>")
+    out.push_str("<h1>Made with <em>Blood.</em></h1>")
+    out.push_str("<p class='hero-lede'>A curated front door to apps, tools, and experiments written in Blood. See what exists, check the source, and find something to use or build on.</p>")
+    out.push_str("<div class='hero-actions'><a class='btn btn-primary' href='/apps/'>Browse the directory <span aria-hidden='true'>→</span></a><a class='btn btn-ghost' href='/submit/'>Submit your build</a></div>")
+    out.push_str("<p class='hero-note'>Community-maintained. Not affiliated with anomalyco or the Blood project. Every listing links to its source.</p></div>")
+    out.push_str("<div class='hero-art' aria-hidden='true'><div class='orbit'></div><div class='drop-big'></div><span class='ring-word'>code · render · ship</span></div>")
+    out.push_str("</div>")
+    out.push_str("<div class='stats-band'>")
+    out.push_str("<div class='stat'><span class='stat-num'>${data.projects.len()}</span><span class='stat-label'>public Blood projects in the directory</span></div>")
+    out.push_str("<div class='stat'><span class='stat-num'>${data.tools.len()}</span><span class='stat-label'>tools, apps or formats being rebuilt</span></div>")
+    out.push_str("<div class='stat'><span class='stat-num'>${esc(data.newestBlood)}</span><span class='stat-label'>newest Blood version in the dataset</span></div>")
+    out.push_str("<div class='stat'><span class='stat-num'>100%</span><span class='stat-label'>of this site generated by a Blood program</span></div>")
+    out.push_str("</div></div></section>")
+
+    out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>Start here</span><h2 class='section-title'>Featured projects</h2></div><a class='section-link' href='/apps/'>Open the full directory →</a></div>")
+    out.push_str("<div class='pack-banner'><div><span class='kicker'>Made by us</span><h3>BloodPack</h3><p>Pack any repository into token-efficient LLM context. One tiny native binary, an MCP server, a Blood library, and built-in secret redaction.</p><div class='hero-actions'><a class='btn btn-ghost' href='/apps/madewithblood/bloodpack/'>View BloodPack</a><a class='btn btn-ghost' href='${PACK_REPO}'>GitHub source ↗</a></div></div>")
+    out.push_str("<div class='code-card'><pre><span class='comment'># install</span>\n<span class='prompt'>curl -fsSL https://raw.githubusercontent.com/madewithblood/bloodpack/main/install.sh | sh</span>\n\n<span class='comment'># pack a repo for an LLM</span>\n<span class='prompt'>bloodpack . --max-tokens 50000 -o context.md</span>\n\n<span class='comment'># use it as an MCP server</span>\n<span class='prompt'>bloodpack mcp</span></pre></div></div>")
+    out.push_str("<div class='card-grid' style='margin-top:18px'>")
+    let limit: u64 = 6
+    let shown: u64 = 0
+    for p in data.projects {
+        if shown >= limit { break }
+        out.push_str(project_card(p, shown))
+        shown += 1
+    }
+    out.push_str("</div></div></section>")
+
+    out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>Look it up by the tool it replaces</span><h2 class='section-title'>A Blood version of what you already use</h2></div><a class='section-link' href='/tools/'>All ${data.tools.len()} tools →</a></div>")
+    out.push_str("<p class='lede' style='margin-bottom:22px'>The directory is organised around the tool each project is a Blood take on — from compilers and databases to browsers, game engines, and film studios.</p>")
+    out.push_str("<div class='tool-cloud'>")
+    let tool_shown: u64 = 0
+    for t in data.tools {
+        if tool_shown >= 24 { break }
+        out.push_str("<a class='tool-chip' href='/tools/${t.slug}/'>${esc(t.name)} <small>→</small></a>")
+        tool_shown += 1
+    }
+    out.push_str("<a class='tool-chip' href='/tools/'><strong>All tools →</strong></a></div></div></section>")
+
+    out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>From the blog</span><h2 class='section-title'>Notes on building with Blood</h2></div><a class='section-link' href='/blog/'>All posts →</a></div><div class='post-grid'>")
+    let post_count: u64 = 0
+    for post in posts.posts {
+        if post_count >= 2 { break }
+        out.push_str("<a class='post-card' href='/blog/${post.slug}/'><span class='kicker'>${esc(post.tag)} · ${esc(post.date)}</span><h2>${esc(post.title)}</h2><p>${esc(post.excerpt)}</p></a>")
+        post_count += 1
+    }
+    out.push_str("</div></div></section>")
+
+    out.push_str("<section class='section'><div class='wrap'><div class='cta-band'><div><span class='kicker' style='color:#ffd0c4'>Launching something in Blood?</span><h2>Get a launch kit.</h2><p>A polished app page, a launch card, a short demo video made with Bloodshot, and a featured spot in the directory.</p></div><a class='btn' href='/launch-kit/'>See launch kits →</a></div></div></section>")
+    out.to_str() ?? ""
+}
+
+// ─── directory ─────────────────────────────────────────────────────────
+
+fn render_directory(data: BloodData, page: u64, total_pages: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(45000)
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>The directory</span><h1>Apps made with Blood.</h1>")
+    out.push_str("<p>${data.projects.len()} public projects written in Blood, listed from the community-maintained Blood projects dataset and sorted by stars. Every entry links to its source. Listings are not manually tested by us.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='directory-list'>")
+    let start = (page - 1) * PAGE_SIZE
+    let end = if start + PAGE_SIZE > data.projects.len() { data.projects.len() } else { start + PAGE_SIZE }
+    let i = start
+    while i < end {
+        out.push_str(project_row(data.projects[i], i))
+        i += 1
+    }
+    out.push_str("</div>")
+    // pagination
+    out.push_str("<nav class='pagination' aria-label='Directory pages'>")
+    if page > 1 {
+        let prev = page - 1
+        let prev_href = if prev == 1 { "/apps/".clone() } else { "/apps/page/${prev}/".clone() }
+        out.push_str("<a href='${prev_href}' rel='prev'>← Prev</a>")
+    }
+    if page > 3 {
+        out.push_str("<a href='/apps/'>1</a>")
+        if page > 4 { out.push_str("<span class='gap'>…</span>") }
+    }
+    let from = if page > 2 { page - 2 } else { 1 }
+    let to = if page + 2 < total_pages { page + 2 } else { total_pages }
+    let n = from
+    while n <= to {
+        if n == page {
+            out.push_str("<span class='current' aria-current='page'>${n}</span>")
+        } else {
+            let href = if n == 1 { "/apps/".clone() } else { "/apps/page/${n}/".clone() }
+            out.push_str("<a href='${href}'>${n}</a>")
+        }
+        n += 1
+    }
+    if page + 2 < total_pages {
+        if page + 3 < total_pages { out.push_str("<span class='gap'>…</span>") }
+        out.push_str("<a href='/apps/page/${total_pages}/'>${total_pages}</a>")
+    }
+    if page < total_pages {
+        out.push_str("<a href='/apps/page/${page + 1}/' rel='next'>Next →</a>")
+    }
+    out.push_str("</nav></div></section>")
+    out.to_str() ?? ""
+}
+
+fn render_project(p: Project, rank: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(10000)
+    let desc = description_for_project(p)
+    out.push_str("<div class='wrap'><div class='breadcrumb'><a href='/apps/'>Apps</a> / ${esc(p.repo)}</div></div>")
+    out.push_str("<article><div class='wrap'><header class='detail-hero'>")
+    out.push_str("<span class='eyebrow'>Blood project · #${rank + 1} by stars</span>")
+    out.push_str("<h1>${esc(p.name)}</h1>")
+    out.push_str("<p class='detail-lede'>${esc(desc)}</p>")
+    out.push_str("</header><div class='detail-grid'><div class='detail-body'>")
+    out.push_str("<h2>About this project</h2><p>${esc(desc)}</p>")
+    let tool_name = tool_for_project(p)
+    if tool_name.trim().len() > 0 {
+        out.push_str("<p>It is listed as a Blood take on <strong>${esc(tool_name)}</strong>.</p>")
+    }
+    out.push_str("<div class='disclaimer'><strong>Not manually tested.</strong> This page is generated from the public Blood projects dataset. Check the repository for install instructions, licence, platform support, and current status before using it.</div>")
+    out.push_str("<h2>How to explore it</h2><p>Open the repository to inspect the source, releases, issues, and documentation. The project's own README is the source of truth for how to run it.</p>")
+    out.push_str("<a class='repo-box' href='https://github.com/${p.repo}' target='_blank' rel='noopener'><span>Source repository ↗</span><strong>github.com/${p.repo}</strong></a>")
+    out.push_str("<p style='margin-top:26px'><a class='btn btn-ghost btn-small' href='/apps/'>← Back to all apps</a></p>")
+    out.push_str("</div><aside class='meta-card'><h2>Project details</h2><dl class='meta-list'>")
+    out.push_str("<div class='meta-item'><dt>Stars</dt><dd>★ ${p.stars}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>Repository</dt><dd>${esc(p.repo)}</dd></div>")
+    let lic = license_for_project(p)
+    out.push_str("<div class='meta-item'><dt>Licence</dt><dd>${if lic.trim().len() > 0 { esc(lic) } else { "Not specified" }}</dd></div>")
+    let bv = blood_for_project(p)
+    if bv.trim().len() > 0 { out.push_str("<div class='meta-item'><dt>Blood version</dt><dd>${esc(bv)}</dd></div>") }
+    if p.c { out.push_str("<div class='meta-item'><dt>C interop</dt><dd>Yes</dd></div>") }
+    if p.file.trim().len() > 0 { out.push_str("<div class='meta-item'><dt>Package file</dt><dd>${esc(p.file)}</dd></div>") }
+    if p.changed.trim().len() > 0 { out.push_str("<div class='meta-item'><dt>Last changed</dt><dd>${esc(p.changed)}</dd></div>") }
+    out.push_str("</dl></aside></div></article>")
+    out.to_str() ?? ""
+}
+
+// ─── tools ─────────────────────────────────────────────────────────────
+
+fn tool_project_count(projects: [Project], name: str) -> u64 {
+    let n: u64 = 0
+    for p in projects {
+        let t = tool_for_project(p)
+        if t == name { n += 1 }
+    }
+    n
+}
+
+fn render_tools_index(data: BloodData) -> str {
+    let out = std.bytes.Bytes.with_capacity(30000)
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>Browse by tool</span><h1>What has Blood rebuilt?</h1>")
+    out.push_str("<p>${data.tools.len()} tools, apps, and formats have a Blood project in the directory. Pick the thing you already use and see what exists in Blood.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='tool-grid'>")
+    for t in data.tools {
+        let count = tool_project_count(data.projects, t.name)
+        out.push_str("<a class='tool-card' href='/tools/${t.slug}/'><strong>${esc(t.name)}<span>${count} →</span></strong><small>${esc(t.is)}</small></a>")
+    }
+    out.push_str("</div></div></section>")
+    out.to_str() ?? ""
+}
+
+fn render_tool_page(tool: Tool, projects: [Project]) -> str {
+    let out = std.bytes.Bytes.with_capacity(20000)
+    let count = tool_project_count(projects, tool.name)
+    out.push_str("<div class='wrap'><div class='breadcrumb' style='padding-top:28px'><a href='/tools/'>Tools</a> / ${esc(tool.name)}</div></div>")
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>Blood version of</span><h1>${esc(tool.name)}</h1>")
+    out.push_str("<p>${esc(tool.name)} is ${esc(tool.is)}. ${count} project(s) in the directory are listed as a Blood take on it.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='directory-list'>")
+    if count == 0 {
+        out.push_str("<div class='disclaimer'>No project is currently listed for this tool. <a href='/submit/'>Submit one</a> if you know a Blood project that belongs here.</div>")
+    } else {
+        for p in projects {
+            let t = tool_for_project(p)
+            if t == tool.name {
+                out.push_str("<a class='project-row' href='/apps/${p.repo}/'><span class='project-rank'>→</span><div class='project-main'><div class='project-name'>${esc(p.name)}</div><div class='project-repo'>${esc(p.repo)}</div></div><p class='project-desc'>${esc(description_for_project(p))}</p><div class='project-meta'><span class='project-stars'>★ ${p.stars}</span></div></a>")
+            }
+        }
+    }
+    out.push_str("</div><p style='margin-top:28px'><a class='btn btn-ghost btn-small' href='/tools/'>← All tools</a></p></div></section>")
+    out.to_str() ?? ""
+}
+
+// ─── blog / pages ──────────────────────────────────────────────────────
+
+fn render_blog_index(posts: PostsFile) -> str {
+    let out = std.bytes.Bytes.with_capacity(16000)
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>Notes from Made with Blood</span><h1>Building in the open.</h1><p>Launch notes, Blood experiments, and how this site and its media are made.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='post-grid'>")
+    for post in posts.posts {
+        out.push_str("<a class='post-card' href='/blog/${post.slug}/'><span class='kicker'>${esc(post.tag)} · ${esc(post.date)}</span><h2>${esc(post.title)}</h2><p>${esc(post.excerpt)}</p></a>")
+    }
+    out.push_str("</div></div></section>")
+    out.to_str() ?? ""
+}
+
+fn render_post(post: Post) -> str {
+    let out = std.bytes.Bytes.with_capacity(18000)
+    out.push_str("<div class='wrap'><div class='breadcrumb' style='padding-top:28px'><a href='/blog/'>Blog</a> / ${esc(post.title)}</div></div>")
+    out.push_str("<article class='wrap' style='padding-top:26px'><div class='article'><span class='kicker'>${esc(post.tag)} · ${esc(post.date)}</span><h1>${esc(post.title)}</h1><p class='detail-lede'>${esc(post.excerpt)}</p><div class='prose'>")
+    for para in post.paragraphs {
+        out.push_str("<p>${esc(para)}</p>")
+    }
+    out.push_str("</div><p style='margin-top:34px'><a class='btn btn-ghost btn-small' href='/blog/'>← All posts</a></p></div></article>")
+    out.to_str() ?? ""
+}
+
+fn render_about() -> str {
+    let out = std.bytes.Bytes.with_capacity(12000)
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>About</span><h1>A front door for Blood builders.</h1><p>Made with Blood is an independent community directory and launch platform for projects written in the Blood programming language.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='article' style='margin-left:0'><div class='prose'>")
+    out.push_str("<h2>What this is</h2><p>Blood is a fast, young language with a growing pile of real software: browsers, databases, film studios, browsers, mail clients, apps, and tiny experiments. Made with Blood makes that work easier to find.</p>")
+    out.push_str("<h2>What this is not</h2><p>This is not an official site of anomalyco or the Blood project. It is not a security review, benchmark, or guarantee that a listed project runs. The directory is built from the public <a href='https://github.com/Vhailors/blood-projects'>Blood projects</a> dataset (CC BY 4.0), and every listing links to its source.</p>")
+    out.push_str("<h2>How the site is built</h2><p>This site is generated by a pure Blood static-site generator. The pages you are reading are plain HTML and CSS written to disk by a Blood binary, with no React, Next.js, Node, or browser JavaScript required. The package lives at <a href='${SITE_REPO}'>github.com/madewithblood/madewithblood-site</a>.</p>")
+    out.push_str("<h2>Media</h2><p>Our launch visuals and short videos are made with <a href='https://github.com/anomalyco/bloodshot'>Bloodshot</a>, the code-first film studio written in Blood, rendered on Kaggle CPU/GPU workers and compressed for the web.</p>")
+    out.push_str("<h2>Corrections & removal</h2><p>Maintainers can submit a correction, better description, or removal request through the site's issue tracker. We want the directory accurate and respectful of project authors.</p>")
+    out.push_str("</div></div></div></section>")
+    out.to_str() ?? ""
+}
+
+fn render_launch_kit() -> str {
+    let out = std.bytes.Bytes.with_capacity(16000)
+    let issues = "${SITE_REPO}/issues/new?template=launch-kit.yml"
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>Launch kits</span><h1>Your Blood app, ready to launch.</h1><p>You wrote the app. We make it look and share like something people want to try — all built with Blood and Bloodshot.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='price-grid'>")
+    out.push_str("<div class='price-card'><span class='kicker'>Starter</span><div class='price'>$49</div><p class='muted'>For a new Blood project that needs a proper home.</p><ul class='check-list'><li>A dedicated app page on madewithblood.dev</li><li>Source, install command, and feature list</li><li>One Bloodshot-generated 1200×630 launch card</li><li>Submit-ready short social copy</li></ul><a class='btn btn-primary' href='${issues}'>Request Starter →</a></div>")
+    out.push_str("<div class='price-card featured'><span class='kicker'>Featured</span><div class='price'>$99</div><p class='muted'>For a launch you want to push properly.</p><ul class='check-list'><li>Everything in Starter</li><li>6–12s Bloodshot demo video</li><li>Featured placement on the home page</li><li>Launch blog post / directory spotlight</li><li>Priority review and revisions</li></ul><a class='btn btn-primary' href='${issues}'>Request Featured →</a></div>")
+    out.push_str("</div><div class='disclaimer'><strong>Beta pricing.</strong> Launch kits are fulfilled manually while the studio is new. Prices are in USD and paid after we agree on scope. We will never guarantee traffic or rankings.</div>")
+    out.push_str("<div class='prose' style='margin-top:30px'><h2>What we need from you</h2><p>Your repository link, a short description of what the app does, the install command, any existing screenshots or demo links, and the story you want to tell. If you do not have media yet, that is exactly what Bloodshot is for.</p></div>")
+    out.push_str("</div></section>")
+    out.to_str() ?? ""
+}
+
+fn render_submit() -> str {
+    let out = std.bytes.Bytes.with_capacity(12000)
+    let submit_url = "${SITE_REPO}/issues/new?template=submit-app.yml"
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>Submit a build</span><h1>Built something in Blood?</h1><p>Add it to the directory, correct an existing listing, or ask to have your project removed. Submissions are reviewed manually.</p></div></section>")
+    out.push_str("<section><div class='wrap'><div class='article' style='margin-left:0'><div class='prose'>")
+    out.push_str("<h2>What belongs here</h2><p>Any public project written in Blood that is useful, interesting, or educational: apps, libraries, tools, games, experiments, demos. It needs a public source repository (GitHub, Codeberg, or similar) and a clear name.</p>")
+    out.push_str("<h2>How to submit</h2><p>Open the <a href='${submit_url}'>submission form</a> and fill in the project name, repository URL, a one-line description, the tool it is a Blood version of (if any), and whether you are the maintainer.</p>")
+    out.push_str("<h2>Corrections and removals</h2><p>If you maintain a listed project and want a description changed or the listing removed, use the same <a href='${submit_url}'>form</a> and mention the repository. We will handle removal requests promptly — no hard feelings.</p>")
+    out.push_str("<div class='disclaimer'>Listings are not ratings or endorsements. Paid launch kits do not change the basic listing rules.</div>")
+    out.push_str("<p style='margin-top:28px'><a class='btn btn-primary' href='${submit_url}'>Open submission form →</a></p>")
+    out.push_str("</div></div></div></section>")
+    out.to_str() ?? ""
+}
+
+fn render_bloodpack() -> str {
+    let out = std.bytes.Bytes.with_capacity(16000)
+    out.push_str("<div class='wrap'><div class='breadcrumb' style='padding-top:28px'><a href='/apps/'>Apps</a> / madewithblood/bloodpack</div></div>")
+    out.push_str("<article><div class='wrap'><header class='detail-hero'><span class='eyebrow'>Made by Made with Blood · help us make it</span><h1>BloodPack</h1>")
+    out.push_str("<p class='detail-lede'>Pack any repository into token-efficient LLM context. Single tiny binary, CLI, MCP server, and Blood library, with built-in secret redaction.</p></header>")
+    out.push_str("<div class='detail-grid'><div class='detail-body'>")
+    out.push_str("<h2>Why it exists</h2><p>Pasting a repository into an LLM usually means huge files, ignored junk, leaked secrets, and token limits. BloodPack walks a directory, respects <code>.gitignore</code>, skips generated and binary files, redacts common secrets, and writes clean Markdown or JSON.</p>")
+    out.push_str("<h2>Install</h2><div class='code-card' style='background:var(--ink)'><pre><span class='prompt'>curl -fsSL https://raw.githubusercontent.com/madewithblood/bloodpack/main/install.sh | sh</span></pre></div>")
+    out.push_str("<h2>Use it</h2><div class='code-card' style='background:var(--ink)'><pre><span class='comment'># pack the current repo</span>\n<span class='prompt'>bloodpack . --max-tokens 50000 -o context.md</span>\n\n<span class='comment'># MCP server for Claude Code, Codex, OpenCode, Cursor</span>\n<span class='prompt'>bloodpack mcp</span></pre></div>")
+    out.push_str("<div class='disclaimer'><strong>v0.1.1 · MIT.</strong> Early and actively improving. Root-level <code>.gitignore</code> only for now; token estimates are approximate.</div>")
+    out.push_str("<p><a class='btn btn-primary' href='${PACK_REPO}'>View on GitHub ↗</a> <a class='btn btn-ghost' href='${PACK_REPO}/releases'>Releases</a></p>")
+    out.push_str("</div><aside class='meta-card'><h2>At a glance</h2><dl class='meta-list'>")
+    out.push_str("<div class='meta-item'><dt>Language</dt><dd>100% Blood</dd></div><div class='meta-item'><dt>Version</dt><dd>v0.1.1</dd></div><div class='meta-item'><dt>Licence</dt><dd>MIT</dd></div><div class='meta-item'><dt>Runtime deps</dt><dd>None</dd></div><div class='meta-item'><dt>Interfaces</dt><dd>CLI · MCP · library</dd></div></dl>")
+    out.push_str("<a class='repo-box' href='${PACK_REPO}' target='_blank' rel='noopener'><span>Source repository ↗</span><strong>github.com/madewithblood/bloodpack</strong></a></aside></div></article>")
+    out.to_str() ?? ""
+}
+
+fn render_404() -> str {
+    let out = std.bytes.Bytes.with_capacity(4000)
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>404</span><h1>This page took a wrong turn.</h1><p>The link is broken or the page moved. Start again from the directory.</p><p style='margin-top:22px'><a class='btn btn-primary' href='/apps/'>Browse the apps →</a> <a class='btn btn-ghost' href='/'>Go home</a></p></div></section>")
+    out.to_str() ?? ""
+}
+
+// ─── sitemap / robots / rss ────────────────────────────────────────────
+
+fn sitemap_url(mut out: std.bytes.Bytes, path: str) {
+    out.push_str("<url><loc>${SITE_URL}${esc(path)}</loc></url>\n")
+}
+
+fn render_sitemap(data: BloodData, posts: PostsFile, total_pages: u64) -> str {
+    let out = std.bytes.Bytes.with_capacity(400000)
+    out.push_str("<?xml version='1.0' encoding='UTF-8'?>\n<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>\n")
+    sitemap_url(mut out, "/")
+    sitemap_url(mut out, "/apps/")
+    sitemap_url(mut out, "/tools/")
+    sitemap_url(mut out, "/blog/")
+    sitemap_url(mut out, "/about/")
+    sitemap_url(mut out, "/launch-kit/")
+    sitemap_url(mut out, "/submit/")
+    sitemap_url(mut out, "/apps/madewithblood/bloodpack/")
+    let n: u64 = 2
+    while n <= total_pages {
+        sitemap_url(mut out, "/apps/page/${n}/")
+        n += 1
+    }
+    for t in data.tools {
+        sitemap_url(mut out, "/tools/${t.slug}/")
+    }
+    for p in data.projects {
+        sitemap_url(mut out, "/apps/${p.repo}/")
+    }
+    for post in posts.posts {
+        sitemap_url(mut out, "/blog/${post.slug}/")
+    }
+    out.push_str("</urlset>\n")
+    out.to_str() ?? ""
+}
+
+fn render_rss(posts: PostsFile) -> str {
+    let out = std.bytes.Bytes.with_capacity(20000)
+    out.push_str("<?xml version='1.0' encoding='UTF-8'?>\n<rss version='2.0'><channel>")
+    out.push_str("<title>Made with Blood — Blog</title><link>${SITE_URL}/blog/</link><description>${esc(SITE_DESC)}</description><language>en</language>")
+    for post in posts.posts {
+        out.push_str("<item><title>${esc(post.title)}</title><link>${SITE_URL}/blog/${post.slug}/</link><guid>${SITE_URL}/blog/${post.slug}/</guid><pubDate>${esc(post.date)}</pubDate><description>${esc(post.excerpt)}</description></item>")
+    }
+    out.push_str("</channel></rss>\n")
+    out.to_str() ?? ""
+}
+
+// ─── build ─────────────────────────────────────────────────────────────
+
+fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let raw = std.sys.Fs.read_text("${data_dir}/projects.json")?
+    let data = std.json.decode<BloodData>(raw)?
+    let posts_raw = std.sys.Fs.read_text("${data_dir}/posts.json")?
+    let posts = std.json.decode<PostsFile>(posts_raw)?
+
+    try { std.sys.Fs.remove_tree(out_dir)? } catch { _ => () }
+    std.sys.Fs.make_dir_all(out_dir)?
+    std.sys.Fs.make_dir_all("${out_dir}/apps")?
+    std.sys.Fs.make_dir_all("${out_dir}/tools")?
+    std.sys.Fs.make_dir_all("${out_dir}/blog")?
+    std.sys.Fs.make_dir_all("${out_dir}/about")?
+    std.sys.Fs.make_dir_all("${out_dir}/launch-kit")?
+    std.sys.Fs.make_dir_all("${out_dir}/submit")?
+
+    // static assets
+    std.sys.Fs.write("${out_dir}/styles.css", std.bytes.of_str(std.sys.Fs.read_text("static/styles.css")?))?
+    std.sys.Fs.write("${out_dir}/logo.svg", std.bytes.of_str(std.sys.Fs.read_text("static/logo.svg")?))?
+    std.sys.Fs.write("${out_dir}/favicon.svg", std.bytes.of_str(std.sys.Fs.read_text("static/favicon.svg")?))?
+    std.sys.Fs.write("${out_dir}/robots.txt", std.bytes.of_str("User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n"))?
+
+    let home = render_home(data, posts)
+    write_page(out_dir, "index.html", "Made with Blood — apps, tools, and experiments in Blood", SITE_DESC, "/", "home", home)?
+
+    let total_pages = (data.projects.len() + PAGE_SIZE - 1) / PAGE_SIZE
+    let page: u64 = 1
+    while page <= total_pages {
+        let body = render_directory(data, page, total_pages)
+        if page == 1 {
+            write_page(out_dir, "apps/index.html", "Apps made with Blood — directory", "Browse ${data.projects.len()} public projects written in Blood, sorted by stars.", "/apps/", "apps", body)?
+        } else {
+            let dir = "${out_dir}/apps/page/${page}"
+            std.sys.Fs.make_dir_all(dir)?
+            write_page(out_dir, "apps/page/${page}/index.html", "Apps made with Blood — page ${page}", "Page ${page} of the Made with Blood app directory.", "/apps/page/${page}/", "apps", body)?
+        }
+        page += 1
+    }
+
+    // all project pages
+    let idx: u64 = 0
+    while idx < data.projects.len() {
+        let p = data.projects[idx]
+        let body = render_project(p, idx)
+        std.sys.Fs.make_dir_all("${out_dir}/apps/${p.repo}")?
+        write_page(out_dir, "apps/${p.repo}/index.html", "${esc(p.name)} — Made with Blood", description_for_project(p), "/apps/${p.repo}/", "apps", body)?
+        idx += 1
+    }
+
+    // our own app page
+    std.sys.Fs.make_dir_all("${out_dir}/apps/madewithblood/bloodpack")?
+    write_page(out_dir, "apps/madewithblood/bloodpack/index.html", "BloodPack — Made with Blood", "Pack any repository into token-efficient LLM context. Single tiny binary, CLI, MCP server, and Blood library.", "/apps/madewithblood/bloodpack/", "apps", render_bloodpack())?
+
+    // tools
+    write_page(out_dir, "tools/index.html", "Browse Blood projects by the tool they replace — Made with Blood", "Find Blood versions of the tools you already use.", "/tools/", "tools", render_tools_index(data))?
+    for t in data.tools {
+        std.sys.Fs.make_dir_all("${out_dir}/tools/${t.slug}")?
+        let body = render_tool_page(t, data.projects)
+        write_page(out_dir, "tools/${t.slug}/index.html", "${esc(t.name)} in Blood — Made with Blood", "${esc(t.name)} is ${esc(t.is)}. See Blood projects listed as takes on ${esc(t.name)}.", "/tools/${t.slug}/", "tools", body)?
+    }
+
+    // blog
+    write_page(out_dir, "blog/index.html", "Blog — Made with Blood", "Launch notes, Blood experiments, and how this site and its media are made.", "/blog/", "blog", render_blog_index(posts))?
+    for post in posts.posts {
+        std.sys.Fs.make_dir_all("${out_dir}/blog/${post.slug}")?
+        write_page(out_dir, "blog/${post.slug}/index.html", "${esc(post.title)} — Made with Blood", post.excerpt, "/blog/${post.slug}/", "blog", render_post(post))?
+    }
+
+    // static pages
+    write_page(out_dir, "about/index.html", "About — Made with Blood", "About Made with Blood, an independent community directory for Blood projects.", "/about/", "", render_about())?
+    write_page(out_dir, "launch-kit/index.html", "Launch kits — Made with Blood", "A polished page, Bloodshot launch card and demo video, and a featured spot for your Blood app.", "/launch-kit/", "launch", render_launch_kit())?
+    write_page(out_dir, "submit/index.html", "Submit a build — Made with Blood", "Submit a Blood project to the Made with Blood directory.", "/submit/", "submit", render_submit())?
+    write_page(out_dir, "404.html", "Page not found — Made with Blood", "Page not found.", "/404.html", "", render_404())?
+
+    // feeds
+    std.sys.Fs.write("${out_dir}/sitemap.xml", std.bytes.of_str(render_sitemap(data, posts, total_pages)))?
+    std.sys.Fs.write("${out_dir}/rss.xml", std.bytes.of_str(render_rss(posts)))?
+    std.sys.Fs.write("${out_dir}/_headers", std.bytes.of_str("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n"))?
+
+    std.sys.Stdio.eprintln("madewithblood-site: generated ${data.projects.len()} project pages, ${data.tools.len()} tool pages, ${posts.posts.len()} posts, ${total_pages} directory pages")
+    0
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let data_dir = if args.len() > 0 { args[0].clone() } else { "data".clone() }
+        let out_dir = if args.len() > 1 { args[1].clone() } else { "dist".clone() }
+        try { build_site(data_dir, out_dir)? } catch { _ => 1 }
+    }
+}
+
+// ─── tests ─────────────────────────────────────────────────────────────
+
+test "html escaping" {
+    assert esc("<a href=\"x\">&'</a>") == "&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;"
+}
+
+test "project helpers" {
+    let p = Project {
+        repo: "owner/project",
+        name: "project",
+        words: .Some(""),
+        wordsFrom: .Some("description"),
+        tool: .Some("Redis"),
+        stars: 12,
+        licence: .Some("MIT"),
+        blood: .Some("0.0.25"),
+        access: .None,
+        libraries: .None,
+        c: false,
+        file: "package.blood",
+        started: "2026-12-01",
+        changed: "2026-12-20",
+        listed: "2026-12-21",
+    }
+    assert description_for_project(p) == "A project written in Blood."
+    assert tool_for_project(p) == "Redis"
+    assert stars_label(12) == "12 stars"
+    assert stars_label(0) == "new"
+    assert tool_chip(p).contains("replaces Redis")
+}
+
+test "project dataset decodes" {
+    provide { std.sys.Host } {
+        let raw = std.sys.Fs.read_text("data/projects.json")?
+        let data = std.json.decode<BloodData>(raw)?
+        assert data.projects.len() == 4096
+        assert data.tools.len() == 185
+        assert data.newestBlood == "0.0.25"
+    }
+}

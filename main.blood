@@ -40,6 +40,35 @@ struct ProjectsFile {
     projects: Vec<Project>
 }
 
+
+@derive(std.Json)
+struct AbProject {
+    repo: str
+    name: str
+    url: str
+    section: str
+    category: str
+    description: str
+    status: str
+    tags: Vec<str>
+    notes: str
+    stars: u64
+    license: str
+    blood_files: u64
+    has_package_blood: bool
+    pushed: str
+}
+
+@derive(std.Json)
+struct AbFile {
+    name: str
+    description: str
+    updated: str
+    criteria: str
+    source_note: str
+    projects: Vec<AbProject>
+}
+
 @derive(std.Json)
 struct Post {
     slug: str
@@ -143,13 +172,151 @@ fn source_or_fallback(p: Project) -> str {
     if p.source_language.trim().len() > 0 { p.source_language.clone() } else { "Not stated".clone() }
 }
 
+
+// ─── Anything Blood helpers ────────────────────────────────────────────
+
+fn ab_count_section(projects: [AbProject], section: str) -> u64 {
+    let n: u64 = 0
+    for p in projects { if p.section == section { n += 1 } }
+    n
+}
+
+fn ab_count_category(projects: [AbProject], category: str) -> u64 {
+    let n: u64 = 0
+    for p in projects {
+        if ab_is_app_section(p.section) && p.category == category { n += 1 }
+    }
+    n
+}
+
+fn ab_is_app_section(section: str) -> bool {
+    section == "apps" || section == "libs" || section == "tools"
+}
+
+fn ab_category_order() -> Vec<str> {
+    let v = Vec.new<str>()
+    v.push("Creative & media")
+    v.push("Apps & desktop")
+    v.push("Web & browsers")
+    v.push("AI & agents")
+    v.push("Data & databases")
+    v.push("Libraries & UI")
+    v.push("Developer tools")
+    v
+}
+
+fn ab_card(p: AbProject) -> str {
+    let out = std.bytes.Bytes.with_capacity(2400)
+    out.push_str("<article class='app-card'>")
+    out.push_str("<div class='app-card-top'><span class='app-index'>${esc(p.category)}</span><span class='stars'>★ ${p.stars}</span></div>")
+    out.push_str("<h3 class='app-name'><a href='/projects/${p.repo}/'>${esc(p.name)}</a></h3>")
+    out.push_str("<div class='app-repo'>${esc(p.repo)}</div>")
+    out.push_str("<p class='app-desc'>${esc(p.description)}</p>")
+    out.push_str("<div class='app-meta'><span class='pill pill-red'>${esc(p.status)}</span><span class='pill'>${esc(p.license)}</span>")
+    if p.blood_files > 0 { out.push_str("<span class='pill'>${p.blood_files} .blood</span>") }
+    out.push_str("</div></article>")
+    out.to_str() ?? ""
+}
+
+fn awesome_card(p: AbProject) -> str {
+    let out = std.bytes.Bytes.with_capacity(1200)
+    out.push_str("<a class='tool-card' href='/projects/${p.repo}/'>")
+    out.push_str("<strong>${esc(p.name)}<span>★ ${p.stars}</span></strong>")
+    out.push_str("<small>${esc(p.description)}</small></a>")
+    out.to_str() ?? ""
+}
+
+fn render_ab_detail(p: AbProject) -> str {
+    let out = std.bytes.Bytes.with_capacity(14000)
+    out.push_str("<div class='wrap'><div class='breadcrumb'><a href='/projects/'>Projects</a> / ${esc(p.name)}</div></div>")
+    out.push_str("<article><div class='wrap'><header class='detail-hero'>")
+    out.push_str("<span class='eyebrow'>${esc(p.status)} · ${esc(p.category)}</span>")
+    out.push_str("<h1>${esc(p.name)}</h1>")
+    out.push_str("<p class='detail-lede'>${esc(p.description)}</p>")
+    out.push_str("<div class='detail-meta-row'><span class='pill pill-red'>${esc(p.status)}</span><span class='pill'>${esc(p.category)}</span><span class='pill'>${esc(p.license)}</span></div>")
+    out.push_str("</header><div class='detail-grid'><div class='detail-body'>")
+    out.push_str("<h2>About this project</h2><p>${esc(p.description)}</p>")
+    if p.notes.trim().len() > 0 {
+        out.push_str("<div class='disclaimer'><strong>Note:</strong> ${esc(p.notes)}</div>")
+    }
+    if p.section == "community" {
+        out.push_str("<div class='disclaimer'>Community-maintained awesome list. Check the repository for its latest entries, rules, and licence.</div>")
+    }
+    if p.section == "ecosystem" {
+        out.push_str("<div class='disclaimer'>Ecosystem tooling: this project is for Blood users, but its codebase is mostly or entirely another language. It is kept separate from the pure-Blood projects.</div>")
+    }
+    if p.section == "watchlist" {
+        out.push_str("<div class='disclaimer'>New &amp; experimental: real Blood source, but very new at the last audit and not battle-tested yet.</div>")
+    }
+    if p.has_package_blood {
+        out.push_str("<p class='small-note'>Includes a <code>package.blood</code> manifest.</p>")
+    }
+    out.push_str("<a class='repo-box' href='${p.url}' target='_blank' rel='noopener'><span>Source repository ↗</span><strong>${esc(p.url)}</strong></a>")
+    out.push_str("<p style='margin-top:26px'><a class='btn btn-ghost btn-small' href='/projects/'>← All Blood projects</a></p>")
+    out.push_str("</div><aside class='meta-card'><h2>Project facts</h2><dl class='meta-list'>")
+    out.push_str("<div class='meta-item'><dt>Stars</dt><dd>★ ${p.stars}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>Section</dt><dd>${esc(p.section)}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>Category</dt><dd>${esc(p.category)}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>Status</dt><dd>${esc(p.status)}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>Licence</dt><dd>${esc(p.license)}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>.blood files</dt><dd>${p.blood_files}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>package.blood</dt><dd>${if p.has_package_blood { "Yes".clone() } else { "No".clone() }}</dd></div>")
+    out.push_str("<div class='meta-item'><dt>Last push</dt><dd>${esc(p.pushed)}</dd></div>")
+    out.push_str("</dl></aside></div></article>")
+    out.to_str() ?? ""
+}
+
+fn render_projects_index(ab: AbFile) -> str {
+    let out = std.bytes.Bytes.with_capacity(90000)
+    out.push_str("<section class='page-hero'><div class='wrap'><span class='kicker'>Anything Blood · updated ${esc(ab.updated)}</span><h1>Latest Blood projects.</h1>")
+    out.push_str("<p>${ab.projects.len()} curated entries from Anything Blood — official Blood projects, apps, libraries, developer tools, ecosystem tooling, a watchlist, and the best community awesome lists.</p>")
+    out.push_str("<div class='hero-actions' style='margin-top:20px'><a class='btn btn-primary btn-small' href='https://github.com/madewithblood/anything-blood' target='_blank' rel='noopener'>Anything Blood on GitHub ↗</a><a class='btn btn-ghost btn-small' href='https://github.com/madewithblood/anything-blood/issues/new/choose' target='_blank' rel='noopener'>Submit / correct a project</a></div></div></section>")
+    out.push_str("<section><div class='wrap'><div class='filter-note'><strong>Curated, not scraped:</strong> ${esc(ab.criteria)} <a href='https://github.com/madewithblood/anything-blood' target='_blank' rel='noopener'>Source data ↗</a></div>")
+
+    out.push_str("<h2 class='projects-heading'>Official Blood projects</h2><div class='card-grid'>")
+    for p in ab.projects { if p.section == "official" { out.push_str(ab_card(p)) } }
+    out.push_str("</div>")
+
+    out.push_str("<h2 class='projects-heading'>Apps, libraries &amp; tools</h2>")
+    for cat in ab_category_order() {
+        if ab_count_category(ab.projects, cat) > 0 {
+            out.push_str("<h3 class='projects-subheading'>${esc(cat)}</h3><div class='card-grid'>")
+            for p in ab.projects {
+                if ab_is_app_section(p.section) && p.category == cat { out.push_str(ab_card(p)) }
+            }
+            out.push_str("</div>")
+        }
+    }
+
+    out.push_str("<h2 class='projects-heading'>Ecosystem tooling <span class='heading-note'>not pure Blood codebases</span></h2>")
+    out.push_str("<p class='small-note'>Useful tools built for Blood users whose codebase is mostly or entirely another language. Kept separate on purpose.</p><div class='card-grid'>")
+    for p in ab.projects { if p.section == "ecosystem" { out.push_str(ab_card(p)) } }
+    out.push_str("</div>")
+
+    out.push_str("<h2 class='projects-heading'>New &amp; experimental</h2>")
+    out.push_str("<p class='small-note'>Real Blood source, but very new at the last audit. Useful to watch; not battle-tested yet.</p><div class='card-grid'>")
+    for p in ab.projects { if p.section == "watchlist" { out.push_str(ab_card(p)) } }
+    out.push_str("</div>")
+
+    out.push_str("<h2 class='projects-heading' id='community'>Community awesome lists</h2>")
+    out.push_str("<p class='small-note'>Checked ${esc(ab.updated)} — latest additions: <strong>Awesome Blood Agents</strong> (focused, 66 agent projects), <strong>devswha/awesome-blood</strong> (star-ranked), and <strong>TechDev009/awesome-blood</strong> (1,300+ repos).</p><div class='tool-grid'>")
+    for p in ab.projects { if p.section == "community" { out.push_str(awesome_card(p)) } }
+    out.push_str("</div>")
+
+    out.push_str("<p class='small-note'>${esc(ab.source_note)}</p>")
+    out.push_str("</div></section>")
+    out.to_str() ?? ""
+}
+
 // ─── layout ────────────────────────────────────────────────────────────
+
 
 fn site_header(active: str) -> str {
     let out = std.bytes.Bytes.with_capacity(2048)
     out.push_str("<header class='site-header'><div class='wrap header-inner'>")
     out.push_str("<a class='brand' href='/'><img class='brand-mark' src='/logo.svg' alt='' width='30' height='30'><span class='brand-text'>made with <em>blood</em></span></a>")
     out.push_str("<nav class='nav' aria-label='Primary'>")
+    out.push_str("<a href='/projects/'${attr_if(active, "projects")}>Projects</a>")
     out.push_str("<a href='/apps/'${attr_if(active, "apps")}>Builds</a>")
     out.push_str("<a href='/categories/'${attr_if(active, "categories")}>Categories</a>")
     out.push_str("<a href='/blog/'${attr_if(active, "blog")}>Blog</a>")
@@ -164,14 +331,15 @@ fn site_footer() -> str {
     out.push_str("<footer class='site-footer'><div class='wrap'>")
     out.push_str("<div class='footer-grid'>")
     out.push_str("<div><div class='footer-brand'>made with <em>blood</em></div>")
-    out.push_str("<p>A curated directory of builds genuinely written in Blood — from scratch or completely rewritten with before/after benchmarks.</p>")
+    out.push_str("<p>A curated directory of builds and projects genuinely written in Blood — from scratch, benchmarks, and the latest community work.</p>")
     out.push_str("<p style='color:#9f918b'>Independent community project. Not affiliated with or endorsed by anomalyco or the Blood project.</p></div>")
     out.push_str("<div><h3>Explore</h3><ul>")
-    out.push_str("<li><a href='/apps/'>All builds</a></li><li><a href='/categories/'>Categories</a></li><li><a href='/blog/'>Blog</a></li><li><a href='/submit/'>Submit a build</a></li></ul></div>")
+    out.push_str("<li><a href='/projects/'>Latest projects</a></li><li><a href='/apps/'>Benchmarked builds</a></li><li><a href='/categories/'>Categories</a></li><li><a href='/blog/'>Blog</a></li><li><a href='/submit/'>Submit a build</a></li></ul></div>")
     out.push_str("<div><h3>Made with Blood</h3><ul>")
     out.push_str("<li><a href='/apps/bloodpack/'>BloodPack</a></li>")
     out.push_str("<li><a href='/launch-kit/'>Launch kit</a></li>")
     out.push_str("<li><a href='${GITHUB_ORG}'>GitHub org</a></li>")
+    out.push_str("<li><a href='https://github.com/madewithblood/anything-blood'>Anything Blood repo ↗</a></li>")
     out.push_str("<li><a href='${SITE_REPO}'>Site source</a></li></ul></div>")
     out.push_str("<div><h3>Blood language</h3><ul>")
     out.push_str("<li><a href='${BLOOD_SITE}'>blood-lang.org ↗</a></li>")
@@ -188,7 +356,7 @@ fn site_footer() -> str {
     out.push_str("<a href='https://mastodon.social/@madewithblood' target='_blank' rel='noopener'>Mastodon ↗</a>")
     out.push_str("<a href='https://bsky.app/profile/madewithblood.dev' target='_blank' rel='noopener'>Bluesky ↗</a>")
     out.push_str("</div>")
-    out.push_str("<div class='footer-bottom'><span>© 2026 Made with Blood · MIT site code</span><span>Build data: Built with Blood community snapshot (2026-12-29); metrics self-reported on X</span></div>")
+    out.push_str("<div class='footer-bottom'><span>© 2026 Made with Blood · MIT site code</span><span>Builds: Built with Blood snapshot · Projects: Anything Blood</span></div>")
     out.push_str("</div></footer>")
     out.to_str() ?? ""
 }
@@ -263,15 +431,15 @@ fn official_band() -> str {
 
 // ─── home ──────────────────────────────────────────────────────────────
 
-fn render_home(data: ProjectsFile, posts: PostsFile) -> str {
+fn render_home(data: ProjectsFile, ab: AbFile, posts: PostsFile) -> str {
     let out = std.bytes.Bytes.with_capacity(36000)
     let scratch = count_from_scratch(data.projects)
     let rewrites = count_rewrites(data.projects)
     out.push_str("<section class='hero'><div class='wrap'><div class='hero-grid'>")
     out.push_str("<div><span class='eyebrow'>Independent community · Blood programming language</span>")
     out.push_str("<h1>Made with <em>Blood.</em></h1>")
-    out.push_str("<p class='hero-lede'>A curated directory of builds genuinely written in Blood — from scratch or completely rewritten with before/after benchmarks. No 4,000-repo dumps. No maybe-Blood.</p>")
-    out.push_str("<div class='hero-actions'><a class='btn btn-primary' href='/apps/'>Browse the builds <span aria-hidden='true'>→</span></a><a class='btn btn-ghost' href='/submit/'>Submit your build</a></div>")
+    out.push_str("<p class='hero-lede'>A curated front door to Blood: benchmarked builds, official projects, and the latest community apps from Anything Blood. No 4,000-repo dumps. No maybe-Blood.</p>")
+    out.push_str("<div class='hero-actions'><a class='btn btn-primary' href='/projects/'>Explore latest projects <span aria-hidden='true'>→</span></a><a class='btn btn-ghost' href='/apps/'>Benchmarked builds</a></div>")
     out.push_str("<p class='hero-note'>Every entry links to its builder's X post and source where available. Metrics are self-reported by builders. Independent project — not affiliated with anomalyco.</p></div>")
     out.push_str("<div class='hero-art' aria-hidden='true'><div class='orbit'></div><div class='drop-big'></div><span class='ring-word'>code · render · ship</span></div>")
     out.push_str("</div>")
@@ -280,6 +448,17 @@ fn render_home(data: ProjectsFile, posts: PostsFile) -> str {
     out.push_str("<div class='stat'><span class='stat-num'>${scratch}</span><span class='stat-label'>written from scratch in Blood</span></div>")
     out.push_str("<div class='stat'><span class='stat-num'>${rewrites}</span><span class='stat-label'>complete rewrites with benchmarks</span></div>")
     out.push_str("<div class='stat'><span class='stat-num'>100%</span><span class='stat-label'>of this site generated by Blood</span></div>")
+    out.push_str("</div></div></section>")
+
+    out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>From Anything Blood · updated ${esc(ab.updated)}</span><h2 class='section-title'>Latest Blood projects.</h2></div><a class='section-link' href='/projects/'>All ${ab.projects.len()} entries →</a></div>")
+    out.push_str("<p class='lede' style='margin-bottom:24px'>Official Blood projects, apps, libraries, and developer tools curated in Anything Blood — refreshed for ${esc(ab.updated)}.</p><div class='card-grid'>")
+    let ab_shown: u64 = 0
+    for p in ab.projects {
+        if (p.section == "official" || p.section == "apps" || p.section == "libs" || p.section == "tools") && ab_shown < 6 {
+            out.push_str(ab_card(p))
+            ab_shown += 1
+        }
+    }
     out.push_str("</div></div></section>")
 
     out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>Made by us</span><h2 class='section-title'>BloodPack</h2></div><a class='section-link' href='${PACK_REPO}'>GitHub source ↗</a></div>")
@@ -319,6 +498,13 @@ fn render_home(data: ProjectsFile, posts: PostsFile) -> str {
     out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>Browse</span><h2 class='section-title'>Five categories. Zero fluff.</h2></div><a class='section-link' href='/categories/'>All categories →</a></div><div class='category-grid'>")
     for slug in category_order() {
         out.push_str("<a class='category-card' href='/categories/${slug}/'><span class='category-count'>${count_category(data.projects, slug)} builds</span><h3>${esc(category_title(slug))}</h3><p>${esc(category_blurb(slug))}</p><span class='category-arrow'>Explore →</span></a>")
+    }
+    out.push_str("</div></div></section>")
+
+    out.push_str("<section class='section'><div class='wrap'><div class='section-head'><div><span class='kicker'>Community awesome lists</span><h2 class='section-title'>The wider Blood ecosystem.</h2></div><a class='section-link' href='/projects/#community'>All community lists →</a></div>")
+    out.push_str("<p class='lede' style='margin-bottom:24px'>The best community-curated Blood lists, including new additions checked ${esc(ab.updated)}: <strong>Awesome Blood Agents</strong>, <strong>devswha/awesome-blood</strong>, and <strong>TechDev009/awesome-blood</strong>.</p><div class='tool-grid'>")
+    for p in ab.projects {
+        if p.section == "community" { out.push_str(awesome_card(p)) }
     }
     out.push_str("</div></div></section>")
 
@@ -512,10 +698,11 @@ fn sitemap_url(mut out: std.bytes.Bytes, path: str) {
     out.push_str("<url><loc>${SITE_URL}${esc(path)}</loc></url>\n")
 }
 
-fn render_sitemap(data: ProjectsFile, posts: PostsFile) -> str {
+fn render_sitemap(data: ProjectsFile, posts: PostsFile, ab: AbFile) -> str {
     let out = std.bytes.Bytes.with_capacity(60000)
     out.push_str("<?xml version='1.0' encoding='UTF-8'?>\n<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>\n")
     sitemap_url(mut out, "/")
+    sitemap_url(mut out, "/projects/")
     sitemap_url(mut out, "/apps/")
     sitemap_url(mut out, "/categories/")
     sitemap_url(mut out, "/blog/")
@@ -527,6 +714,9 @@ fn render_sitemap(data: ProjectsFile, posts: PostsFile) -> str {
     }
     for p in data.projects {
         sitemap_url(mut out, "/apps/${p.slug}/")
+    }
+    for p in ab.projects {
+        sitemap_url(mut out, "/projects/${p.repo}/")
     }
     for post in posts.posts {
         sitemap_url(mut out, "/blog/${post.slug}/")
@@ -553,9 +743,12 @@ fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Std
     let data = std.json.decode<ProjectsFile>(raw)?
     let posts_raw = std.sys.Fs.read_text("${data_dir}/posts.json")?
     let posts = std.json.decode<PostsFile>(posts_raw)?
+    let ab_raw = std.sys.Fs.read_text("${data_dir}/anything-blood.json")?
+    let ab = std.json.decode<AbFile>(ab_raw)?
 
     try { std.sys.Fs.remove_tree(out_dir)? } catch { _ => () }
     std.sys.Fs.make_dir_all(out_dir)?
+    std.sys.Fs.make_dir_all("${out_dir}/projects")?
     std.sys.Fs.make_dir_all("${out_dir}/apps")?
     std.sys.Fs.make_dir_all("${out_dir}/categories")?
     std.sys.Fs.make_dir_all("${out_dir}/blog")?
@@ -583,7 +776,16 @@ fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Std
     std.sys.Fs.write("${out_dir}/brand/README.md", std.bytes.of_str(std.sys.Fs.read_text("static/brand/README.md")?))?
     std.sys.Fs.write("${out_dir}/robots.txt", std.bytes.of_str("User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n"))?
 
-    write_page(out_dir, "index.html", "Made with Blood — real projects written in Blood", SITE_DESC, "/", "home", render_home(data, posts))?
+    write_page(out_dir, "index.html", "Made with Blood — real projects written in Blood", SITE_DESC, "/", "home", render_home(data, ab, posts))?
+    write_page(out_dir, "projects/index.html", "Latest Blood projects — Anything Blood on Made with Blood", ab.description, "/projects/", "projects", render_projects_index(ab))?
+    let ab_idx: u64 = 0
+    while ab_idx < ab.projects.len() {
+        let p = ab.projects[ab_idx]
+        std.sys.Fs.make_dir_all("${out_dir}/projects/${p.repo}")?
+        write_page(out_dir, "projects/${p.repo}/index.html", "${esc(p.name)} — Blood project on Made with Blood", p.description, "/projects/${p.repo}/", "projects", render_ab_detail(p))?
+        ab_idx += 1
+    }
+
     write_page(out_dir, "apps/index.html", "Builds made with Blood — curated directory", "Curated Blood builds: written from scratch or completely rewritten with before/after benchmarks.", "/apps/", "apps", render_directory(data))?
 
     let idx: u64 = 0
@@ -613,12 +815,12 @@ fn build_site(data_dir: str, out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Std
     write_page(out_dir, "submit/index.html", "Submit a build — Made with Blood", "Submit a Blood project to the Made with Blood directory.", "/submit/", "submit", render_submit())?
     write_page(out_dir, "404.html", "Page not found — Made with Blood", "Page not found.", "/404.html", "", render_404())?
 
-    std.sys.Fs.write("${out_dir}/sitemap.xml", std.bytes.of_str(render_sitemap(data, posts)))?
+    std.sys.Fs.write("${out_dir}/sitemap.xml", std.bytes.of_str(render_sitemap(data, posts, ab)))?
     std.sys.Fs.write("${out_dir}/rss.xml", std.bytes.of_str(render_rss(posts)))?
     std.sys.Fs.write("${out_dir}/_headers", std.bytes.of_str("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n\n/.well-known/atproto-did\n  Content-Type: text/plain; charset=utf-8\n"))?
     std.sys.Fs.write("${out_dir}/_redirects", std.bytes.of_str("/.well-known/atproto-did /atproto-did.txt 200\n"))?
 
-    std.sys.Stdio.eprintln("madewithblood-site: generated ${data.projects.len()} build pages, 5 category pages, ${posts.posts.len()} posts")
+    std.sys.Stdio.eprintln("madewithblood-site: generated ${data.projects.len()} build pages, ${ab.projects.len()} Anything Blood pages, 5 category pages, ${posts.posts.len()} posts")
     0
 }
 
@@ -663,6 +865,17 @@ test "project helpers" {
     assert source_or_fallback(p) == "Rust"
     assert metric_or_fallback(p) == "2× faster"
     assert type_pill(p).contains("Rewrite")
+}
+
+test "Anything Blood data decodes" {
+    provide { std.sys.Host } {
+        let raw = std.sys.Fs.read_text("data/anything-blood.json")?
+        let ab = std.json.decode<AbFile>(raw)?
+        assert ab.projects.len() == 41
+        assert ab_count_section(ab.projects, "community") == 7
+        assert ab_count_section(ab.projects, "official") == 4
+        assert ab_count_section(ab.projects, "watchlist") == 11
+    }
 }
 
 test "curated build data decodes" {

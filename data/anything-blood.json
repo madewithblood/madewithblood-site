@@ -1,0 +1,817 @@
+{
+  "name": "Anything Blood",
+  "description": "A curated index of apps, libraries, tools, and experiments actually built in Blood — plus the best community lists and a watchlist.",
+  "updated": "2026-12-30",
+  "criteria": "Real Blood source files (.blood + package.blood) or clearly labelled ecosystem tooling; only projects meeting these rules are listed.",
+  "source_note": "Stars, licences, pushed dates, and .blood file counts were checked via the GitHub API on 2026-12-29. Snapshots go stale quickly — PRs and corrections welcome.",
+  "projects": [
+    {
+      "repo": "anomalyco/bloodshot",
+      "name": "Bloodshot",
+      "url": "https://github.com/anomalyco/bloodshot",
+      "section": "official",
+      "category": "Creative & media",
+      "description": "Code-first film studio written in Blood: 3D/2D, path tracing, simulation, compositing, editing, and sound in one pipeline.",
+      "status": "Official · From scratch",
+      "tags": [
+        "film",
+        "3d",
+        "video",
+        "audio"
+      ],
+      "notes": "Flagship Anomaly project; 1,389 .blood files in the repo.",
+      "stars": 7170,
+      "license": "MIT",
+      "blood_files": 1389,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "anomalyco/switchblade",
+      "name": "Switchblade",
+      "url": "https://github.com/anomalyco/switchblade",
+      "section": "official",
+      "category": "Apps & desktop",
+      "description": "Small, sharp keyboard launcher for macOS, Windows, and Linux, written in Blood.",
+      "status": "Official · From scratch",
+      "tags": [
+        "launcher",
+        "desktop",
+        "productivity"
+      ],
+      "notes": "",
+      "stars": 667,
+      "license": "MIT",
+      "blood_files": 807,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "anomalyco/blood-web",
+      "name": "blood-web",
+      "url": "https://github.com/anomalyco/blood-web",
+      "section": "official",
+      "category": "Web & frameworks",
+      "description": "Unified web framework for Blood: SSG, SSR, streaming, islands, live, and SPA.",
+      "status": "Official · Experimental",
+      "tags": [
+        "web",
+        "framework",
+        "ssg"
+      ],
+      "notes": "README explicitly says experimental and very early; do not rely on it for production.",
+      "stars": 261,
+      "license": "MIT",
+      "blood_files": 118,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "anomalyco/thorn",
+      "name": "Thorn",
+      "url": "https://github.com/anomalyco/thorn",
+      "section": "official",
+      "category": "Developer tools",
+      "description": "Package manager and build system with JavaScript recipes, written in Blood.",
+      "status": "Official · From scratch",
+      "tags": [
+        "package-manager",
+        "build-system"
+      ],
+      "notes": "No license declared in the repository at audit time.",
+      "stars": 155,
+      "license": "Unclear",
+      "blood_files": 37,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "context-dot-dev/blood-browser",
+      "name": "Blood Browser",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "section": "apps",
+      "category": "Web & browsers",
+      "description": "Headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright/Puppeteer/Selenium-style automation, and MCP in one file.",
+      "status": "From scratch · Community",
+      "tags": [
+        "browser",
+        "scraping",
+        "agents",
+        "mcp"
+      ],
+      "notes": "",
+      "stars": 5142,
+      "license": "MIT",
+      "blood_files": 1692,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "erkamyaman/blood-native",
+      "name": "Blood Native",
+      "url": "https://github.com/erkamyaman/blood-native",
+      "section": "apps",
+      "category": "Apps & desktop",
+      "description": "Build native iOS and Android apps in Blood with Expo. Screens, gestures, app logic, and tests live in Blood.",
+      "status": "From scratch · Community",
+      "tags": [
+        "mobile",
+        "ios",
+        "android",
+        "expo"
+      ],
+      "notes": "",
+      "stars": 620,
+      "license": "MIT",
+      "blood_files": 168,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "rassul-red/napkin-canvas",
+      "name": "Napkin Canvas",
+      "url": "https://github.com/rassul-red/napkin-canvas",
+      "section": "apps",
+      "category": "Apps & desktop",
+      "description": "Mac and Linux app that shows the designs your coding agent makes — slides, web pages, and app screens on one live board.",
+      "status": "From scratch · Community",
+      "tags": [
+        "desktop",
+        "agents",
+        "canvas"
+      ],
+      "notes": "",
+      "stars": 343,
+      "license": "MIT",
+      "blood_files": 729,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "awesamarth/bloodify",
+      "name": "Bloodify",
+      "url": "https://github.com/awesamarth/bloodify",
+      "section": "apps",
+      "category": "Apps & desktop",
+      "description": "Spotify player rebuilt from scratch in Blood for the Mac, including a full-window visualizer.",
+      "status": "From scratch · Community",
+      "tags": [
+        "music",
+        "macos",
+        "spotify"
+      ],
+      "notes": "",
+      "stars": 382,
+      "license": "MIT",
+      "blood_files": 163,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "UrosNikolic/bloodql",
+      "name": "BloodQL",
+      "url": "https://github.com/UrosNikolic/bloodql",
+      "section": "apps",
+      "category": "Data & databases",
+      "description": "Fast database GUI for PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino, and Cloudflare D1.",
+      "status": "From scratch · Community",
+      "tags": [
+        "database",
+        "gui",
+        "sql"
+      ],
+      "notes": "",
+      "stars": 336,
+      "license": "MIT",
+      "blood_files": 299,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "bikinmotion/bloodmotion",
+      "name": "bloodmotion",
+      "url": "https://github.com/bikinmotion/bloodmotion",
+      "section": "apps",
+      "category": "Creative & media",
+      "description": "HTML-to-video engine without a browser: HTML, CSS, SVG, canvas, WebGL, and GSAP to MP4/WebM/MOV/GIF.",
+      "status": "From scratch · Community",
+      "tags": [
+        "video",
+        "rendering",
+        "html",
+        "motion"
+      ],
+      "notes": "",
+      "stars": 268,
+      "license": "Apache-2.0",
+      "blood_files": 161,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "Dafenxz0/blooddesk",
+      "name": "BloodDesk",
+      "url": "https://github.com/Dafenxz0/blooddesk",
+      "section": "apps",
+      "category": "Apps & desktop",
+      "description": "Remote desktop app reimagined in Blood: native RTC, HTTP, H.265/H.264, 1.2 MB single binary.",
+      "status": "From scratch · Community",
+      "tags": [
+        "remote-desktop",
+        "rtc",
+        "desktop"
+      ],
+      "notes": "",
+      "stars": 338,
+      "license": "MIT",
+      "blood_files": 24,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "isthisben/clot",
+      "name": "clot",
+      "url": "https://github.com/isthisben/clot",
+      "section": "apps",
+      "category": "Apps & desktop",
+      "description": "Native macOS screen recorder and MCP server; tiny binary built with Blood and Objective-C.",
+      "status": "From scratch · Community",
+      "tags": [
+        "screen-recorder",
+        "macos",
+        "mcp"
+      ],
+      "notes": "Uses Objective-C for platform glue; core in Blood.",
+      "stars": 157,
+      "license": "MIT",
+      "blood_files": 5,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "0xkernveil/BloodDB",
+      "name": "BloodDB",
+      "url": "https://github.com/0xkernveil/BloodDB",
+      "section": "apps",
+      "category": "Data & databases",
+      "description": "Single-file, Git-style versioned embedded database with branches, 3-way merge, and vector search for local data and agent memory.",
+      "status": "From scratch · Community",
+      "tags": [
+        "database",
+        "versioning",
+        "agents"
+      ],
+      "notes": "",
+      "stars": 157,
+      "license": "MIT",
+      "blood_files": 64,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "saboorsarem/Blood-Office",
+      "name": "Blood Office",
+      "url": "https://github.com/saboorsarem/Blood-Office",
+      "section": "apps",
+      "category": "Apps & desktop",
+      "description": "Native desktop office suite — Writer, Calc, and Slides — written in Blood; reads/writes DOCX, XLSX, and PPTX.",
+      "status": "From scratch · Community",
+      "tags": [
+        "office",
+        "docx",
+        "xlsx",
+        "desktop"
+      ],
+      "notes": "",
+      "stars": 154,
+      "license": "MIT",
+      "blood_files": 68,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "G-man3207/Hemoglobin",
+      "name": "Hemoglobin",
+      "url": "https://github.com/G-man3207/Hemoglobin",
+      "section": "apps",
+      "category": "Web & browsers",
+      "description": "A web browser built from scratch in Blood for humans and AI agents; no Chromium, WebKit, or Gecko. Linux first.",
+      "status": "From scratch · Community",
+      "tags": [
+        "browser",
+        "agents",
+        "linux"
+      ],
+      "notes": "",
+      "stars": 165,
+      "license": "GPL-3.0",
+      "blood_files": 1146,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "Heman10x-NGU/llama.blood",
+      "name": "llama.blood",
+      "url": "https://github.com/Heman10x-NGU/llama.blood",
+      "section": "apps",
+      "category": "AI & agents",
+      "description": "LLM inference written from scratch in Blood with Apple Metal and NVIDIA CUDA backends; GGUF and CLI.",
+      "status": "From scratch · Community",
+      "tags": [
+        "llm",
+        "inference",
+        "metal",
+        "cuda"
+      ],
+      "notes": "",
+      "stars": 283,
+      "license": "MIT",
+      "blood_files": 63,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "kllymx/firecrawl-blood",
+      "name": "firecrawl-blood",
+      "url": "https://github.com/kllymx/firecrawl-blood",
+      "section": "apps",
+      "category": "AI & agents",
+      "description": "Firecrawl Local rebuilt in Blood: scrape, crawl, map, and serve; a personal partial rewrite of four local Firecrawl commands.",
+      "status": "Rewrite · Community",
+      "tags": [
+        "scraping",
+        "crawler",
+        "ai"
+      ],
+      "notes": "Partial local rewrite, not a full Firecrawl replacement. AGPL-3.0.",
+      "stars": 197,
+      "license": "AGPL-3.0",
+      "blood_files": 17,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "ilyasakin/bloodpdf",
+      "name": "bloodpdf",
+      "url": "https://github.com/ilyasakin/bloodpdf",
+      "section": "libs",
+      "category": "Libraries & UI",
+      "description": "Pure-Blood HTML5+CSS3 to PDF 1.7 engine; zero dependencies and a live browser demo.",
+      "status": "From scratch · Community",
+      "tags": [
+        "pdf",
+        "html",
+        "library"
+      ],
+      "notes": "",
+      "stars": 184,
+      "license": "MIT",
+      "blood_files": 31,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "Mail-0/BloodUI",
+      "name": "BloodUI",
+      "url": "https://github.com/Mail-0/BloodUI",
+      "section": "libs",
+      "category": "Libraries & UI",
+      "description": "Native app UI library and component kit for Blood, aiming for feature/behavior parity with GPUI.",
+      "status": "From scratch · Community",
+      "tags": [
+        "ui",
+        "gui",
+        "library"
+      ],
+      "notes": "License is marked NOASSERTION / unclear in the repository.",
+      "stars": 202,
+      "license": "Unclear",
+      "blood_files": 90,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "vincentkoc/blood-anything",
+      "name": "Blood Anything (porting skill)",
+      "url": "https://github.com/vincentkoc/blood-anything",
+      "section": "tools",
+      "category": "Developer tools",
+      "description": "Agent skill that ports functions one at a time from Python, JavaScript, TypeScript, Ruby, Go, and Rust to Blood and checks behavior against the original.",
+      "status": "From scratch · Community",
+      "tags": [
+        "porting",
+        "agents",
+        "skill"
+      ],
+      "notes": "",
+      "stars": 147,
+      "license": "MIT",
+      "blood_files": 12,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "madewithblood/bloodpack",
+      "name": "BloodPack",
+      "url": "https://github.com/madewithblood/bloodpack",
+      "section": "tools",
+      "category": "Developer tools",
+      "description": "Pack any repository into token-efficient LLM context. Single native binary, CLI, MCP server, Blood library, and secret redaction.",
+      "status": "From scratch · Made with Blood",
+      "tags": [
+        "context",
+        "llm",
+        "mcp",
+        "cli"
+      ],
+      "notes": "Maintained by Made with Blood. MIT.",
+      "stars": 0,
+      "license": "MIT",
+      "blood_files": 1,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "raihankhan-rk/bloodwright",
+      "name": "Bloodwright",
+      "url": "https://github.com/raihankhan-rk/bloodwright",
+      "section": "ecosystem",
+      "category": "Ecosystem tooling",
+      "description": "Drop-in Playwright-style browser testing over CDP. Ships as npm/PyPI packages with a small Blood driver.",
+      "status": "Tooling for Blood",
+      "tags": [
+        "playwright",
+        "cdp",
+        "testing"
+      ],
+      "notes": "Not a pure Blood codebase: only 2 .blood files; the product is mostly JS/Python with a Blood driver.",
+      "stars": 282,
+      "license": "Apache-2.0",
+      "blood_files": 2,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "agnogad/blood-anything",
+      "name": "Blood Anything (Rust verifier)",
+      "url": "https://github.com/agnogad/blood-anything",
+      "section": "ecosystem",
+      "category": "Ecosystem tooling",
+      "description": "Records what a program does, compiles a Blood port, replays inputs, and shows behavior differences.",
+      "status": "Tooling for Blood",
+      "tags": [
+        "porting",
+        "verification",
+        "rust"
+      ],
+      "notes": "Not written in Blood (0 .blood files; Rust codebase). Different project from vincentkoc/blood-anything.",
+      "stars": 154,
+      "license": "MIT",
+      "blood_files": 0,
+      "has_package_blood": false,
+      "pushed": "2026-12-27"
+    },
+    {
+      "repo": "hashgraph-online/awesome-blood",
+      "name": "Awesome Blood by HOL",
+      "url": "https://github.com/hashgraph-online/awesome-blood",
+      "section": "community",
+      "category": "Community lists",
+      "description": "Curated guides, packages, tools, examples, and a searchable HOL Blood registry.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "Most complete existing awesome list; 254 stars at audit. Apache-2.0.",
+      "stars": 330,
+      "license": "Apache-2.0",
+      "blood_files": 0,
+      "has_package_blood": false,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "neiii/awesome-blood",
+      "name": "Awesome Blood by neiii",
+      "url": "https://github.com/neiii/awesome-blood",
+      "section": "community",
+      "category": "Community lists",
+      "description": "A curated list of apps, libraries, tools, games, and articles for Blood.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "Smaller curated list; CC0-1.0.",
+      "stars": 55,
+      "license": "CC0-1.0",
+      "blood_files": 0,
+      "has_package_blood": false,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "ExtraBinoss/awesome-blood",
+      "name": "Awesome Blood by ExtraBinoss",
+      "url": "https://github.com/ExtraBinoss/awesome-blood",
+      "section": "community",
+      "category": "Community lists",
+      "description": "Large auto-generated catalogue of apps, libraries, developer tools, and learning resources.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "README claims 3,682 entries and 109M lines of Blood; auto-generated and noisy — use filters.",
+      "stars": 53,
+      "license": "CC0-1.0",
+      "blood_files": 5,
+      "has_package_blood": true,
+      "pushed": "2026-12-27"
+    },
+    {
+      "repo": "rbobillot/awesome-blood",
+      "name": "Awesome Blood by rbobillot",
+      "url": "https://github.com/rbobillot/awesome-blood",
+      "section": "community",
+      "category": "Community lists",
+      "description": "Collaborative list of Blood libraries, projects, and resources.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "Small collaborative list; CC0-1.0.",
+      "stars": 31,
+      "license": "CC0-1.0",
+      "blood_files": 10,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "Siyfion/Coagula",
+      "name": "Coagula",
+      "url": "https://github.com/Siyfion/Coagula",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Headless API runtime for AI agents; single native executable in Blood, no GPU required.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 7,
+      "license": "MIT",
+      "blood_files": 38,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "Bloodstride-Labs/bloodframe",
+      "name": "bloodframe",
+      "url": "https://github.com/Bloodstride-Labs/bloodframe",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Columnar analytics engine for typed tables: filtering, grouping, and query execution in Blood.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 3,
+      "license": "MIT",
+      "blood_files": 3,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "DwieDave/biroh",
+      "name": "biroh",
+      "url": "https://github.com/DwieDave/biroh",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "iroh wire protocol implementation for Blood.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 2,
+      "license": "MIT",
+      "blood_files": 56,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "Bloodstride-Labs/pulse-asgi",
+      "name": "Pulse ASGI",
+      "url": "https://github.com/Bloodstride-Labs/pulse-asgi",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "HTTP/1.1 and WebSocket ASGI server in Blood for Python apps.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 2,
+      "license": "MIT",
+      "blood_files": 10,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "JakubSokolowski/sanguine",
+      "name": "Sanguine",
+      "url": "https://github.com/JakubSokolowski/sanguine",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Distributed, drop-in S3-compatible object store written in Blood.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 0,
+      "license": "Unclear",
+      "blood_files": 140,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "tobiasfoerg/workers-blood",
+      "name": "workers-blood",
+      "url": "https://github.com/tobiasfoerg/workers-blood",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Experimental Cloudflare Workers SDK for Blood. README: unstable, incomplete, not production-ready.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 0,
+      "license": "MIT",
+      "blood_files": 33,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "Nachklang-io/kayato-stereo",
+      "name": "KAYATO Stereo",
+      "url": "https://github.com/Nachklang-io/kayato-stereo",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Hi-fi Mac audio stack: turntable, equalizer, tuner, CD player, cassette deck, network player, and amplifier.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 0,
+      "license": "MIT",
+      "blood_files": 86,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "gogibeta/bloodx-browser",
+      "name": "BloodX Browser",
+      "url": "https://github.com/gogibeta/bloodx-browser",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Low-memory headless browser in Blood for AI agents with a 64-tool MCP server.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 1,
+      "license": "Unclear",
+      "blood_files": 36,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "RaulSimpetru/bloody-opinions",
+      "name": "Bloody Opinions",
+      "url": "https://github.com/RaulSimpetru/bloody-opinions",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "App for Mac, Windows, and Linux that keeps every agent decision in one tree.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 0,
+      "license": "MIT",
+      "blood_files": 7,
+      "has_package_blood": true,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "coltwillcox/transfusion",
+      "name": "Transfusion (BitTorrent)",
+      "url": "https://github.com/coltwillcox/transfusion",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Neon-soaked BitTorrent client written in Blood.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 0,
+      "license": "MIT",
+      "blood_files": 56,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "Neutron-0/transfusion",
+      "name": "Transfusion (migration)",
+      "url": "https://github.com/Neutron-0/transfusion",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Translate, verify, and measure code migrated to Blood. Different project from coltwillcox/transfusion.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "experimental",
+        "new"
+      ],
+      "notes": "Low stars / very new at audit; not battle-tested yet.",
+      "stars": 0,
+      "license": "MIT",
+      "blood_files": 14,
+      "has_package_blood": true,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "yanstd888/awesome-blood-agents",
+      "name": "Awesome Blood Agents",
+      "url": "https://github.com/yanstd888/awesome-blood-agents",
+      "section": "community",
+      "category": "Community lists",
+      "description": "Focused, verified list of 66 agent and AI infrastructure projects written in Blood — coding agents, MCP servers, browsers, inference and token tooling.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "New focused list; 29 stars at audit.",
+      "stars": 29,
+      "license": "CC0-1.0",
+      "blood_files": 0,
+      "has_package_blood": false,
+      "pushed": "2026-12-29"
+    },
+    {
+      "repo": "devswha/awesome-blood",
+      "name": "Awesome Blood by devswha",
+      "url": "https://github.com/devswha/awesome-blood",
+      "section": "community",
+      "category": "Community lists",
+      "description": "A curated, star-ranked list of open-source Blood projects, libraries, tools, and apps.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "New broad list; 24 stars at audit.",
+      "stars": 24,
+      "license": "Unclear",
+      "blood_files": 0,
+      "has_package_blood": false,
+      "pushed": "2026-12-30"
+    },
+    {
+      "repo": "TechDev009/awesome-blood",
+      "name": "Awesome Blood by TechDev009",
+      "url": "https://github.com/TechDev009/awesome-blood",
+      "section": "community",
+      "category": "Community lists",
+      "description": "Curated index and interactive directory of 1,300+ open-source repositories built with Blood.",
+      "status": "Community list",
+      "tags": [
+        "awesome-list",
+        "community"
+      ],
+      "notes": "New large directory; 19 stars at audit.",
+      "stars": 19,
+      "license": "MIT",
+      "blood_files": 0,
+      "has_package_blood": false,
+      "pushed": "2026-12-30"
+    }
+  ]
+}

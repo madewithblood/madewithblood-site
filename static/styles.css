@@ -431,3 +431,15 @@ img, svg { max-width: 100%; }
 .projects-heading:first-of-type { margin-top: 20px; }
 .projects-subheading { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blood); margin: 30px 0 12px; }
 .heading-note { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 400; margin-left: 8px; }
+
+/* ── Static project filters ─────────────────────────────── */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); transition: border-color 140ms ease, background 140ms ease, color 140ms ease; }
+.filter-chip span { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); font-weight: 500; }
+.filter-chip:hover { border-color: var(--blood); color: var(--ink); }
+.filter-chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filter-chip.active span { color: #ffb4a9; }
+@media (prefers-color-scheme: dark) {
+  .filter-chip.active { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .filter-chip.active span { color: var(--blood-deep); }
+}

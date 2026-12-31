@@ -1,0 +1,86 @@
+name: Sync Anything Blood & Deploy
+
+on:
+  push:
+    branches: ["main"]
+  repository_dispatch:
+    types: [anything-blood-updated]
+  schedule:
+    # Fallback daily sync at 04:15 UTC = 09:45 IST
+    - cron: "15 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Sync Anything Blood data
+        run: |
+          set -eu
+          curl -fsSL https://raw.githubusercontent.com/madewithblood/anything-blood/main/data/projects.json -o /tmp/anything-blood.json
+          python3 -m json.tool /tmp/anything-blood.json > /dev/null
+          cp /tmp/anything-blood.json data/anything-blood.json
+          if git diff --quiet -- data/anything-blood.json; then
+            echo "Anything Blood data already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/anything-blood.json
+            git commit -m "sync: Anything Blood data ($(TZ=Asia/Kolkata date +%Y-%m-%d))"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Install Clang and LLD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang lld ca-certificates curl
+
+      - name: Install Blood 0.0.25
+        run: |
+          set -eu
+          curl -fsSL https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz -o /tmp/blood.tar.gz
+          echo "0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84  /tmp/blood.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/blood"
+          tar -xzf /tmp/blood.tar.gz -C "$HOME/.local/blood"
+          echo "$HOME/.local/blood" >> "$GITHUB_PATH"
+
+      - name: Check and test Blood package
+        env:
+          BLOOD_TOOLCHAIN: local
+        run: |
+          blood --version
+          blood check
+          blood test
+
+      - name: Build generator and render site
+        env:
+          BLOOD_TOOLCHAIN: local
+        run: |
+          blood build -o madewithblood-site
+          ./madewithblood-site data dist
+          test -f dist/index.html
+          test -f dist/styles.css
+          test -f dist/projects/index.html
+          test -f dist/categories/index.html
+          test -f dist/sitemap.xml
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          npx --yes wrangler@4.177.0 pages deploy dist --project-name madewithblood --branch main --commit-dirty=true

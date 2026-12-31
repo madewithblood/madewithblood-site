@@ -34,7 +34,18 @@ The generator writes the whole site into `dist/` and prints a summary to stderr.
 
 Production: Cloudflare Pages project `madewithblood` → `https://madewithblood.pages.dev` → `https://madewithblood.dev`.
 
-GitHub Actions runs `blood check`, `blood test`, builds the generator, renders `dist/`, and uploads it as an artifact. Deploy the generated `dist/` to Cloudflare Pages manually:
+### Automatic sync + deploy
+
+- `.github/workflows/ci.yml` runs `blood check`, `blood test`, builds the generator, renders `dist/`, and uploads the artifact for pull requests.
+- `.github/workflows/deploy.yml` runs on:
+  - `repository_dispatch` (`anything-blood-updated`) when a change lands in `madewithblood/anything-blood`
+  - push to `main`
+  - daily fallback at 09:45 IST (04:15 UTC)
+  - manual `workflow_dispatch`
+
+It fetches `madewithblood/anything-blood/data/projects.json`, updates `data/anything-blood.json`, commits the sync if needed, builds the Blood generator, renders `dist/`, and deploys to Cloudflare Pages. Required repository secrets: `CLOUDFLARE_API_TOKEN` (Pages Read + Write for the account) and `CLOUDFLARE_ACCOUNT_ID`.
+
+Manual deploy (if ever needed):
 
 ```sh
 npx wrangler pages deploy dist --project-name madewithblood --branch main --commit-dirty=true

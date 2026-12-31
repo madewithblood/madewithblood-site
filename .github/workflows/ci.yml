@@ -1,8 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: ["main"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -47,7 +45,8 @@ jobs:
           ./madewithblood-site data dist
           test -f dist/index.html
           test -f dist/styles.css
-          test -f dist/apps/index.html
+          test -f dist/projects/index.html
+          test -f dist/categories/index.html
           test -f dist/sitemap.xml
 
       - uses: actions/upload-artifact@v4

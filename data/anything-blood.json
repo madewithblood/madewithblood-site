@@ -1,7 +1,7 @@
 {
   "name": "Anything Blood",
   "description": "A curated index of apps, libraries, tools, and experiments actually built in Blood — plus the best community lists and a watchlist.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "criteria": "Real Blood source files (.blood + package.blood) or clearly labelled ecosystem tooling; only projects meeting these rules are listed.",
   "source_note": "Stars, licences, pushed dates, and .blood file counts were checked via the GitHub API on 2026-12-29. Snapshots go stale quickly — PRs and corrections welcome.",
   "projects": [
@@ -20,11 +20,11 @@
         "audio"
       ],
       "notes": "Flagship Anomaly project; 1,389 .blood files in the repo.",
-      "stars": 7170,
+      "stars": 8059,
       "license": "MIT",
       "blood_files": 1389,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "anomalyco/switchblade",
@@ -40,11 +40,11 @@
         "productivity"
       ],
       "notes": "",
-      "stars": 667,
+      "stars": 1011,
       "license": "MIT",
       "blood_files": 807,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "anomalyco/blood-web",
@@ -60,11 +60,11 @@
         "ssg"
       ],
       "notes": "README explicitly says experimental and very early; do not rely on it for production.",
-      "stars": 261,
+      "stars": 415,
       "license": "MIT",
       "blood_files": 118,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "anomalyco/thorn",
@@ -79,7 +79,7 @@
         "build-system"
       ],
       "notes": "No license declared in the repository at audit time.",
-      "stars": 155,
+      "stars": 162,
       "license": "Unclear",
       "blood_files": 37,
       "has_package_blood": true,
@@ -100,11 +100,11 @@
         "mcp"
       ],
       "notes": "",
-      "stars": 5142,
+      "stars": 5718,
       "license": "MIT",
       "blood_files": 1692,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "erkamyaman/blood-native",
@@ -121,11 +121,11 @@
         "expo"
       ],
       "notes": "",
-      "stars": 620,
+      "stars": 688,
       "license": "MIT",
       "blood_files": 168,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "rassul-red/napkin-canvas",
@@ -141,11 +141,11 @@
         "canvas"
       ],
       "notes": "",
-      "stars": 343,
+      "stars": 355,
       "license": "MIT",
       "blood_files": 729,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "awesamarth/bloodify",
@@ -161,11 +161,11 @@
         "spotify"
       ],
       "notes": "",
-      "stars": 382,
+      "stars": 431,
       "license": "MIT",
       "blood_files": 163,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-30"
     },
     {
       "repo": "UrosNikolic/bloodql",
@@ -181,11 +181,11 @@
         "sql"
       ],
       "notes": "",
-      "stars": 336,
+      "stars": 399,
       "license": "MIT",
       "blood_files": 299,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "bikinmotion/bloodmotion",
@@ -202,11 +202,11 @@
         "motion"
       ],
       "notes": "",
-      "stars": 268,
+      "stars": 415,
       "license": "Apache-2.0",
       "blood_files": 161,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "Dafenxz0/blooddesk",
@@ -222,7 +222,7 @@
         "desktop"
       ],
       "notes": "",
-      "stars": 338,
+      "stars": 666,
       "license": "MIT",
       "blood_files": 24,
       "has_package_blood": true,
@@ -242,11 +242,11 @@
         "mcp"
       ],
       "notes": "Uses Objective-C for platform glue; core in Blood.",
-      "stars": 157,
+      "stars": 165,
       "license": "MIT",
       "blood_files": 5,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "0xkernveil/BloodDB",
@@ -262,11 +262,11 @@
         "agents"
       ],
       "notes": "",
-      "stars": 157,
+      "stars": 158,
       "license": "MIT",
       "blood_files": 64,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "saboorsarem/Blood-Office",
@@ -283,11 +283,11 @@
         "desktop"
       ],
       "notes": "",
-      "stars": 154,
+      "stars": 166,
       "license": "MIT",
       "blood_files": 68,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "G-man3207/Hemoglobin",
@@ -303,11 +303,11 @@
         "linux"
       ],
       "notes": "",
-      "stars": 165,
+      "stars": 208,
       "license": "GPL-3.0",
       "blood_files": 1146,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "Heman10x-NGU/llama.blood",
@@ -324,11 +324,11 @@
         "cuda"
       ],
       "notes": "",
-      "stars": 283,
+      "stars": 302,
       "license": "MIT",
       "blood_files": 63,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-30"
     },
     {
       "repo": "kllymx/firecrawl-blood",
@@ -344,11 +344,11 @@
         "ai"
       ],
       "notes": "Partial local rewrite, not a full Firecrawl replacement. AGPL-3.0.",
-      "stars": 197,
+      "stars": 202,
       "license": "AGPL-3.0",
       "blood_files": 17,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-30"
     },
     {
       "repo": "ilyasakin/bloodpdf",
@@ -364,11 +364,11 @@
         "library"
       ],
       "notes": "",
-      "stars": 184,
+      "stars": 215,
       "license": "MIT",
       "blood_files": 31,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "Mail-0/BloodUI",
@@ -384,7 +384,7 @@
         "library"
       ],
       "notes": "License is marked NOASSERTION / unclear in the repository.",
-      "stars": 202,
+      "stars": 214,
       "license": "Unclear",
       "blood_files": 90,
       "has_package_blood": true,
@@ -404,11 +404,11 @@
         "skill"
       ],
       "notes": "",
-      "stars": 147,
+      "stars": 168,
       "license": "MIT",
       "blood_files": 12,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "madewithblood/bloodpack",
@@ -445,11 +445,11 @@
         "testing"
       ],
       "notes": "Not a pure Blood codebase: only 2 .blood files; the product is mostly JS/Python with a Blood driver.",
-      "stars": 282,
+      "stars": 297,
       "license": "Apache-2.0",
       "blood_files": 2,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "agnogad/blood-anything",
@@ -465,7 +465,7 @@
         "rust"
       ],
       "notes": "Not written in Blood (0 .blood files; Rust codebase). Different project from vincentkoc/blood-anything.",
-      "stars": 154,
+      "stars": 167,
       "license": "MIT",
       "blood_files": 0,
       "has_package_blood": false,
@@ -484,11 +484,11 @@
         "community"
       ],
       "notes": "Most complete existing awesome list; 254 stars at audit. Apache-2.0.",
-      "stars": 330,
+      "stars": 419,
       "license": "Apache-2.0",
       "blood_files": 0,
       "has_package_blood": false,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "neiii/awesome-blood",
@@ -503,11 +503,11 @@
         "community"
       ],
       "notes": "Smaller curated list; CC0-1.0.",
-      "stars": 55,
+      "stars": 62,
       "license": "CC0-1.0",
       "blood_files": 0,
       "has_package_blood": false,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-30"
     },
     {
       "repo": "ExtraBinoss/awesome-blood",
@@ -522,7 +522,7 @@
         "community"
       ],
       "notes": "README claims 3,682 entries and 109M lines of Blood; auto-generated and noisy — use filters.",
-      "stars": 53,
+      "stars": 56,
       "license": "CC0-1.0",
       "blood_files": 5,
       "has_package_blood": true,
@@ -541,11 +541,11 @@
         "community"
       ],
       "notes": "Small collaborative list; CC0-1.0.",
-      "stars": 31,
+      "stars": 33,
       "license": "CC0-1.0",
       "blood_files": 10,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-30"
     },
     {
       "repo": "Siyfion/Coagula",
@@ -602,7 +602,7 @@
       "license": "MIT",
       "blood_files": 56,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "Bloodstride-Labs/pulse-asgi",
@@ -640,7 +640,7 @@
       "license": "Unclear",
       "blood_files": 140,
       "has_package_blood": true,
-      "pushed": "2026-12-29"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "tobiasfoerg/workers-blood",
@@ -659,7 +659,7 @@
       "license": "MIT",
       "blood_files": 33,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "Nachklang-io/kayato-stereo",
@@ -697,7 +697,7 @@
       "license": "Unclear",
       "blood_files": 36,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "RaulSimpetru/bloody-opinions",
@@ -735,7 +735,7 @@
       "license": "MIT",
       "blood_files": 56,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "Neutron-0/transfusion",
@@ -754,7 +754,7 @@
       "license": "MIT",
       "blood_files": 14,
       "has_package_blood": true,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
     },
     {
       "repo": "yanstd888/awesome-blood-agents",
@@ -769,7 +769,7 @@
         "community"
       ],
       "notes": "New focused list; 29 stars at audit.",
-      "stars": 29,
+      "stars": 30,
       "license": "CC0-1.0",
       "blood_files": 0,
       "has_package_blood": false,
@@ -788,7 +788,7 @@
         "community"
       ],
       "notes": "New broad list; 24 stars at audit.",
-      "stars": 24,
+      "stars": 25,
       "license": "Unclear",
       "blood_files": 0,
       "has_package_blood": false,
@@ -807,11 +807,97 @@
         "community"
       ],
       "notes": "New large directory; 19 stars at audit.",
-      "stars": 19,
+      "stars": 23,
       "license": "MIT",
       "blood_files": 0,
       "has_package_blood": false,
-      "pushed": "2026-12-30"
+      "pushed": "2026-12-31"
+    },
+    {
+      "repo": "anomalyco/blood",
+      "name": "blood",
+      "url": "https://github.com/anomalyco/blood",
+      "section": "official",
+      "category": "Developer tools",
+      "description": "A stupidly fast language for building anything.",
+      "status": "Official · Newly listed",
+      "tags": [
+        "blood",
+        "cli",
+        "compiler",
+        "programming-language",
+        "refinement-types"
+      ],
+      "notes": "",
+      "stars": 30556,
+      "license": "MIT",
+      "blood_files": 7015,
+      "has_package_blood": true,
+      "pushed": "2026-12-31"
+    },
+    {
+      "repo": "anomalyco/crypt",
+      "name": "crypt",
+      "url": "https://github.com/anomalyco/crypt",
+      "section": "official",
+      "category": "Apps & desktop",
+      "description": "A local-first mail client: a server on each of your machines, any app as a window onto it.",
+      "status": "Official · Newly listed",
+      "tags": [],
+      "notes": "",
+      "stars": 351,
+      "license": "MIT",
+      "blood_files": 532,
+      "has_package_blood": true,
+      "pushed": "2026-12-31"
+    },
+    {
+      "repo": "anomalyco/baku",
+      "name": "baku",
+      "url": "https://github.com/anomalyco/baku",
+      "section": "official",
+      "category": "Creative & media",
+      "description": "Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python)",
+      "status": "Official · Newly listed",
+      "tags": [],
+      "notes": "",
+      "stars": 1808,
+      "license": "Unclear",
+      "blood_files": 130,
+      "has_package_blood": true,
+      "pushed": "2026-12-31"
+    },
+    {
+      "repo": "anomalyco/psychoscript",
+      "name": "psychoscript",
+      "url": "https://github.com/anomalyco/psychoscript",
+      "section": "official",
+      "category": "Developer tools",
+      "description": "A confined JavaScript runtime for programs that call schema-described tools",
+      "status": "Official · Newly listed",
+      "tags": [],
+      "notes": "",
+      "stars": 958,
+      "license": "MIT",
+      "blood_files": 68,
+      "has_package_blood": true,
+      "pushed": "2026-12-31"
+    },
+    {
+      "repo": "anomalyco/thermite",
+      "name": "thermite",
+      "url": "https://github.com/anomalyco/thermite",
+      "section": "official",
+      "category": "AI & agents",
+      "description": "Infrastructure as code for agents",
+      "status": "Official · Newly listed",
+      "tags": [],
+      "notes": "",
+      "stars": 90,
+      "license": "MIT",
+      "blood_files": 212,
+      "has_package_blood": true,
+      "pushed": "2026-12-31"
     }
   ]
 }

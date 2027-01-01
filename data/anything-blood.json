@@ -1,7 +1,7 @@
 {
   "name": "Anything Blood",
   "description": "A curated index of apps, libraries, tools, and experiments actually built in Blood — plus the best community lists and a watchlist.",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "criteria": "Real Blood source files (.blood + package.blood) or clearly labelled ecosystem tooling; only projects meeting these rules are listed.",
   "source_note": "Stars, licences, pushed dates, and .blood file counts were checked via the GitHub API on 2026-12-29. Snapshots go stale quickly — PRs and corrections welcome.",
   "projects": [
@@ -898,6 +898,28 @@
       "blood_files": 212,
       "has_package_blood": true,
       "pushed": "2026-12-31"
+    },
+    {
+      "repo": "madewithblood/gpuvista-oss",
+      "name": "GPUVista",
+      "url": "https://github.com/madewithblood/gpuvista-oss",
+      "section": "apps",
+      "category": "Data & databases",
+      "description": "Self-hostable GPU cloud price and availability tracker, normalizing listed prices across 87 providers into a web dashboard, read-only API and PostgreSQL history.",
+      "status": "From scratch · Made with Blood",
+      "tags": [
+        "gpu",
+        "pricing",
+        "cloud",
+        "selfhosted",
+        "api"
+      ],
+      "notes": "Apache-2.0 code, CC BY 4.0 docs/data; Docker Compose self-host with optional HTML sidecar; 74 tests.",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "blood_files": 124,
+      "has_package_blood": true,
+      "pushed": "2027-01-01"
     }
   ]
 }

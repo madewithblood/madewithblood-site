@@ -1012,6 +1012,47 @@
       "blood_files": 756,
       "has_package_blood": true,
       "pushed": "2027-01-01"
+    },
+    {
+      "repo": "nigrosimone/paura",
+      "name": "paura",
+      "url": "https://github.com/nigrosimone/paura",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "Experimental HTTP/1.1 server framework for Linux, with routes, middleware, compression and TLS.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "http-server",
+        "web-framework",
+        "experimental"
+      ],
+      "notes": "Experimental, not for production; Linux x86-64 only; TLS uses OpenSSL; benchmark numbers are self-reported.",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "blood_files": 21,
+      "has_package_blood": true,
+      "pushed": "2027-01-01"
+    },
+    {
+      "repo": "desboisGIT/hematite",
+      "name": "Hematite",
+      "url": "https://github.com/desboisGIT/hematite",
+      "section": "watchlist",
+      "category": "New & experimental",
+      "description": "NumPy-style f32 and f64 arrays for Blood, written in pure Blood with no FFI.",
+      "status": "Experimental · Watchlist",
+      "tags": [
+        "numpy",
+        "ndarray",
+        "linear-algebra",
+        "experimental"
+      ],
+      "notes": "Early-stage and CPU-only.",
+      "stars": 9,
+      "license": "MIT",
+      "blood_files": 203,
+      "has_package_blood": true,
+      "pushed": "2027-01-01"
     }
   ]
 }
